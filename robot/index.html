@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Robot BoB — Drivers C & FPGA — Clément Magenties</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../assets/style.css">
   <style>
     code {
       background-color: rgba(255, 255, 255, 0.1);
@@ -20,23 +20,23 @@
   <!-- FOND VIDÉO GLOBAL -->
   <div class="site-bg">
     <video autoplay loop muted playsinline preload="auto" class="bg-video">
-      <source src="mavideo.mp4" type="video/mp4">
+      <source src="../assets/mavideo.mp4" type="video/mp4">
     </video>
     <div class="bg-overlay"></div>
   </div>
 
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Accueil">
+    <a class="brand" href="../index.html" aria-label="Accueil">
       <span class="brand__dot"></span>
       <span>Clément Magenties</span>
     </a>
     <nav class="nav" aria-label="Navigation">
-      <a href="index.html#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
-      <a href="mobilite.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
-      <a href="engagement.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
-      <a href="ppp.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
-      <a href="index.html#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
-      <a href="index.html#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
+      <a href="../index.html#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
+      <a href="../mobilite/index.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
+      <a href="../engagement/index.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
+      <a href="../ppp/index.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
+      <a href="../index.html#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
+      <a href="../index.html#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
     </nav>
     <div class="nav-actions">
       <div class="lang-switch" role="group" aria-label="Language switch">
@@ -71,8 +71,8 @@
           <span data-lang="en">FPGA Architecture & Address Decoding</span>
         </h2>
         <p>
-          <span data-lang="fr">Le projet est développé sur carte Terasic DE1-SoC (FPGA Intel Cyclone V) accueillant un processeur softcore 32 bits <code>NIOS II</code> cadencé à 50 MHz interconnecté via le bus Avalon.</span>
-          <span data-lang="en">The platform runs on a Terasic DE1-SoC board (Intel Cyclone V FPGA) with an instantiated 32-bit <code>NIOS II</code> softcore processor running at 50 MHz on the Avalon bus.</span>
+          <span data-lang="fr">Le projet est développé sur carte Terasic DE1-SoC (FPGA Intel Cyclone V) accueillant un processeur softcore 32 bits <code>NIOS II</code> cadencé à 50 MHz interconnecté via le bus système.</span>
+          <span data-lang="en">The platform runs on a Terasic DE1-SoC board (Intel Cyclone V FPGA) with an instantiated 32-bit <code>NIOS II</code> softcore processor running at 50 MHz on the system bus.</span>
         </p>
         <p>
           <span data-lang="fr">Une plage mémoire de 64 octets (<code>0x00</code> à <code>0x3F</code>) a été allouée pour interfacer le robot en 8 zones de 8 octets. Sous Quartus Prime, nous avons synthétisé la logique de sélection (signaux <code>CS0</code> à <code>CS7</code>) à partir des lignes d'adresses <code>A[5..0]</code> et du signal <code>BUS_ENABLE</code>.</span>
@@ -92,8 +92,8 @@
           <span data-lang="en">Low-Level C Drivers & Peripherals</span>
         </h2>
         <p>
-          <span data-lang="fr">Sous Eclipse NIOS II, nous avons écrit l'ensemble des pilotes en langage C via des pointeurs volatils (<code>volatile short*</code>) et des masquages binaires :</span>
-          <span data-lang="en">In Eclipse NIOS II, we authored all peripheral drivers in C using direct memory pointers (<code>volatile short*</code>) and bitwise operations:</span>
+          <span data-lang="fr">Sous Eclipse NIOS II, nous avons écrit l'ensemble des pilotes en langage C via des pointeurs mémoires et des masquages binaires :</span>
+          <span data-lang="en">In Eclipse NIOS II, we authored all peripheral drivers in C using direct memory pointers and bitwise operations:</span>
         </p>
         <ul class="tech-list" style="margin-bottom: 0;">
           <li><span data-lang="fr"><strong>Afficheurs 7 segments :</strong> Traduction binaire des chiffres 0–99 et drapeaux d'erreurs.</span><span data-lang="en"><strong>7-segment displays:</strong> Decoding 0–99 digits and error flags.</span></li>
@@ -111,16 +111,16 @@
     <div class="split-card reveal">
       <div class="split-card__content">
         <h2>
-          <span data-lang="fr">Commande PWM & Arrêt d'Urgence</span>
-          <span data-lang="en">PWM Motor Drives & Emergency Braking</span>
+          <span data-lang="fr">Commande Moteurs & Arrêt d'Urgence</span>
+          <span data-lang="en">Motor Drives & Emergency Braking</span>
         </h2>
         <p>
-          <span data-lang="fr">Les 4 roues motrices sont pilotées par des ponts en H 4 quadrants. La modulation de largeur d'impulsion (PWM) est générée par un timer astable de 10 ms (rapport cyclique modulé de 1 ms pour la marche arrière à 2 ms pour la marche avant).</span>
-          <span data-lang="en">The 4 wheels are driven through 4-quadrant H-bridges. Pulse Width Modulation (PWM) is synthesized with a 10 ms base period (1 ms full reverse to 2 ms full forward).</span>
+          <span data-lang="fr">Les 4 roues motrices sont pilotées par des commandes calibrées sur une base de temps de 10 ms (impulsions modulées de 1 ms pour la marche arrière à 2 ms pour la marche avant, 1.5 ms pour l'arrêt).</span>
+          <span data-lang="en">The 4 wheels are driven via calibrated signals over a 10 ms time base (1 ms full reverse to 2 ms full forward, 1.5 ms stop).</span>
         </p>
         <p>
-          <span data-lang="fr">Pour garantir un temps de réponse instantané face aux obstacles, nous avons remplacé la scrutation logicielle par une gestion d'interruptions matérielles préemptives : freinage d'urgence immédiat dès qu'un obstacle est détecté à moins de 20 cm.</span>
-          <span data-lang="en">To ensure immediate response time, polling loops were replaced by prioritized preemptive hardware interrupts: instant emergency stop as soon as an obstacle is detected within 20 cm.</span>
+          <span data-lang="fr">Pour garantir un temps de réponse instantané face aux obstacles, nous avons remplacé la scrutation logicielle par une gestion d'interruptions matérielles : freinage d'urgence immédiat dès qu'un obstacle est détecté à moins de 20 cm.</span>
+          <span data-lang="en">To ensure immediate response time, polling loops were replaced by event-driven hardware interrupts: instant emergency stop as soon as an obstacle is detected within 20 cm.</span>
         </p>
       </div>
       <div class="split-card__media">
@@ -134,6 +134,6 @@
     <span>ENSEEIHT · 3EA</span>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="../assets/main.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Drone FPV & Asservissement PID — Clément Magenties</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../assets/style.css">
   <style>
     code {
       background-color: rgba(255, 255, 255, 0.1);
@@ -20,23 +20,23 @@
   <!-- FOND VIDÉO GLOBAL -->
   <div class="site-bg">
     <video autoplay loop muted playsinline preload="auto" class="bg-video">
-      <source src="mavideo.mp4" type="video/mp4">
+      <source src="../assets/mavideo.mp4" type="video/mp4">
     </video>
     <div class="bg-overlay"></div>
   </div>
 
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Accueil">
+    <a class="brand" href="../index.html" aria-label="Accueil">
       <span class="brand__dot"></span>
       <span>Clément Magenties</span>
     </a>
     <nav class="nav" aria-label="Navigation">
-      <a href="index.html#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
-      <a href="mobilite.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
-      <a href="engagement.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
-      <a href="ppp.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
-      <a href="index.html#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
-      <a href="index.html#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
+      <a href="../index.html#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
+      <a href="../mobilite/index.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
+      <a href="../engagement/index.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
+      <a href="../ppp/index.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
+      <a href="../index.html#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
+      <a href="../index.html#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
     </nav>
     <div class="nav-actions">
       <div class="lang-switch" role="group" aria-label="Language switch">
@@ -54,13 +54,18 @@
         <span data-lang="en">PERSONAL PROJECT · DESIGN & FLIGHT CONTROL · 2026</span>
       </p>
       <h1>
-        <span data-lang="fr">Drone FPV 6" : Contrôle & Filtrage PID</span>
-        <span data-lang="en">6" FPV Drone: Control & PID Tuning</span>
+        <span data-lang="fr">Drone FPV 5" : Contrôle & Filtrage PID</span>
+        <span data-lang="en">5" FPV Drone: Control & PID Tuning</span>
       </h1>
       <p class="hero__lead">
-        <span data-lang="fr">Analyse télémétrique Blackbox à 2 kHz, traitement du signal sous Python et filtrage fréquentiel pour optimiser le comportement dynamique d'un quadricoptère sur mesure.</span>
-        <span data-lang="en">2 kHz high-rate Blackbox telemetry, Python spectral signal analysis, and digital filtering to optimize PID control loops on a custom 6-inch quadcopter.</span>
+        <span data-lang="fr">Analyse télémétrique Blackbox à 2 kHz, traitement du signal sous Python et filtrage fréquentiel pour optimiser le comportement dynamique d'un quadricoptère 5 pouces assemblé sur mesure.</span>
+        <span data-lang="en">2 kHz high-rate Blackbox telemetry, Python spectral signal analysis, and digital filtering to optimize PID control loops on a custom-built 5-inch quadcopter.</span>
       </p>
+      <div class="wip-banner">
+        <span class="wip-dot"></span>
+        <span data-lang="fr">Page en cours de remplissage — photos détaillées et courbes Blackbox en cours d'ajout</span>
+        <span data-lang="en">Page under construction — detailed photos and Blackbox plots coming soon</span>
+      </div>
     </div>
 
     <!-- TUILE 1 : LA PROBLÉMATIQUE -->
@@ -71,16 +76,16 @@
           <span data-lang="en">The Dynamic Challenge</span>
         </h2>
         <p>
-          <span data-lang="fr">Après assemblage mécanique et câblage d'un quadricoptère 6 pouces orienté cinématique, les premiers essais en vol présentaient des instabilités : oscillations marquées lors des reprises de gaz dans le sillage des hélices (*propwash*) et transmission de bruits parasites haute fréquence aux moteurs brushless.</span>
-          <span data-lang="en">Following the hardware build of a 6-inch cinematic quadcopter, initial test flights revealed instabilities: violent propwash oscillations when re-applying throttle through turbulent wake, and high-frequency noise reaching the motors.</span>
+          <span data-lang="fr">Après assemblage mécanique et câblage d'un quadricoptère 5 pouces orienté cinématique, les premiers essais en vol présentaient des instabilités : oscillations marquées lors des reprises de gaz dans le sillage des hélices (<em>propwash</em>) et transmission de bruits parasites haute fréquence aux moteurs brushless.</span>
+          <span data-lang="en">Following the hardware assembly of a 5-inch cinematic quadcopter, initial test flights revealed instabilities: propwash oscillations when re-applying throttle through turbulent wake, and high-frequency noise reaching the brushless motors.</span>
         </p>
         <p>
-          <span data-lang="fr">Les profils de commande par défaut n'étaient pas calibrés pour l'inertie massique et la souplesse structurelle de ce châssis, nécessitant une démarche rigoureuse de mesure et d'asservissement.</span>
-          <span data-lang="en">Default firmware profiles were ill-fitted to the rotational inertia and structural flexing of this specific frame, demanding custom control engineering.</span>
+          <span data-lang="fr">Les profils de commande par défaut n'étaient pas calibrés pour l'inertie massique et la souplesse structurelle de ce châssis, nécessitant une démarche rigoureuse de mesure et de réglage des boucles d'asservissement.</span>
+          <span data-lang="en">Default firmware profiles were ill-fitted to the rotational inertia and structural flexing of this specific frame, demanding rigorous measurement and control loop tuning.</span>
         </p>
       </div>
       <div class="split-card__media">
-        <img src="https://images.unsplash.com/photo-1581458925206-8d197607a9ee?auto=format&fit=crop&w=800&q=80" alt="Drone FPV 6 pouces">
+        <img src="drone_fleet.jpg" alt="Flotte de drones et quadricoptère FPV 5 pouces">
       </div>
     </div>
 
@@ -101,7 +106,10 @@
         </p>
       </div>
       <div class="split-card__media">
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Analyse de données et télémétrie">
+        <div class="media-placeholder">
+          <strong><span data-lang="fr">Graphiques Blackbox en cours d'ajout</span><span data-lang="en">Blackbox plots coming soon</span></strong>
+          <span><span data-lang="fr">Captures des courbes de réponse gyroscopique et analyses Python à venir.</span><span data-lang="en">Gyro step-response plots and Python telemetry graphs currently being added.</span></span>
+        </div>
       </div>
     </div>
 
@@ -113,8 +121,8 @@
           <span data-lang="en">Dynamic Filtering & Locked-in Control</span>
         </h2>
         <p>
-          <span data-lang="fr">L'application d'une transformée de Fourier rapide (FFT) a mis en évidence une résonance structurelle à 180 Hz qui saturait le terme dérivé (D). L'implantation de filtres coupe-bande asservis au régime moteur (RPM filtering) a permis d'éliminer le bruit mécanique sans retard de phase.</span>
-          <span data-lang="en">A Fast Fourier Transform (FFT) revealed a mechanical resonance peak at 180 Hz saturating the derivative term. Dynamic notch filters synchronized to motor RPM telemetry removed noise without introducing phase lag.</span>
+          <span data-lang="fr">L'analyse fréquentielle (FFT) a permis de localiser les vibrations mécaniques qui saturaient le terme dérivé (D). Le réglage des filtres de bruit et des correcteurs PID sous Betaflight a permis d'éliminer ces vibrations sans dégrader la réactivité.</span>
+          <span data-lang="en">Spectral analysis (FFT) identified mechanical vibrations saturating the derivative term (D). Tuning noise filters and PID gains in Betaflight eliminated unwanted vibrations while keeping crisp response.</span>
         </p>
         <p>
           <span data-lang="fr">Résultat : un comportement verrouillé, zéro vibration parasite dans l'image et une fluidité cinématique optimale pour le cadrage en vol.</span>
@@ -122,7 +130,10 @@
         </p>
       </div>
       <div class="split-card__media">
-        <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80" alt="Vol cinématique en montagne">
+        <div class="media-placeholder">
+          <strong><span data-lang="fr">Photos & extraits de vol en cours d'ajout</span><span data-lang="en">Flight photos & footage coming soon</span></strong>
+          <span><span data-lang="fr">Visuels du montage 5 pouces et extraits vidéo en cours d'intégration.</span><span data-lang="en">5-inch build photos and flight clips currently being added.</span></span>
+        </div>
       </div>
     </div>
   </main>
@@ -132,6 +143,6 @@
     <span>ENSEEIHT · 3EA</span>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="../assets/main.js"></script>
 </body>
 </html>

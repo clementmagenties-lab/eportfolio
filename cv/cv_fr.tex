@@ -1,0 +1,149 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[top=0.7cm, bottom=0.7cm, left=1.1cm, right=1.1cm]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% --- Paramètres typographiques sobres ---
+\pagestyle{empty}
+\linespread{1.05}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    pdfauthor={Clément Magenties},
+    pdftitle={CV Clément Magenties - Élève-Ingénieur ENSEEIHT},
+    pdfkeywords={ENSEEIHT, Drones, Automatique, Systèmes Embarqués, FPGA, C, Python}
+}
+
+% --- Format des sections avec ligne horizontale ---
+\titleformat{\section}
+  {\large\bfseries}
+  {}
+  {0em}
+  {\MakeUppercase}[\vspace{-2.5pt}\rule{\textwidth}{0.4pt}\vspace{-2pt}]
+
+\titlespacing*{\section}{0pt}{5pt}{2.5pt}
+
+% --- Listes sobres à puces rondes standard ---
+\setlist[itemize]{
+    leftmargin=1.2em,
+    itemsep=0.9pt,
+    topsep=0.9pt,
+    parsep=0pt,
+    partopsep=0pt,
+    label={\textbullet}
+}
+
+\begin{document}
+
+% ==========================================
+% EN-TÊTE AVEC PHOTO À GAUCHE
+% ==========================================
+\noindent
+\begin{minipage}[c]{0.13\textwidth}
+    \begin{tikzpicture}
+        \clip [rounded corners=1.5pt] (0,0) rectangle (2.10cm, 2.60cm);
+        \node[anchor=center] at (1.05cm, 1.30cm) {\includegraphics[width=2.30cm]{photo.jpg}};
+        \draw[gray!50, line width=0.4pt, rounded corners=1.5pt] (0,0) rectangle (2.10cm, 2.60cm);
+    \end{tikzpicture}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.85\textwidth}
+    {\textbf{\Huge Clément Magenties}} \\[3pt]
+    {\small +33 6 37 79 20 12 \enspace$|$\enspace \href{mailto:clement.magenties@etu.toulouse-inp.fr}{clement.magenties@etu.toulouse-inp.fr} \enspace$|$\enspace \href{https://linkedin.com/in/magenties-clement}{LinkedIn} \enspace$|$\enspace \href{https://clementmagenties-lab.github.io/eportfolio/}{e-Portfolio}} \\[4pt]
+    {\large\textbf{Stage Assistant-Ingénieur : Électronique, Embarqué \& Automatique}} \\[2pt]
+    {\textit{Stage d'été de 12 semaines (juin -- août 2027)}}
+\end{minipage}
+
+\vspace{3pt}
+
+% ==========================================
+% FORMATION
+% ==========================================
+\section{Formation}
+
+\noindent\textbf{ENSEEIHT} \hfill Sept. 2025 -- Aujourd'hui \\
+\textit{Formation ingénieur -- Filière Électronique, Énergie Électrique et Automatique} \hfill \textit{Toulouse, France}
+\begin{itemize}
+    \item 1\textsuperscript{re} année : Tronc commun (GPA 3.66/4.00)
+    \item 2\textsuperscript{e} année (en cours) : Option Énergie -- Spécialisation Systèmes Automatiques et Temps Réel
+\end{itemize}
+
+\vspace{2pt}
+\noindent\textbf{CPGE -- Lycée Pierre de Fermat} \hfill 2023 -- 2025 \\
+\textit{PCSI puis PC (Physique-Chimie) $\cdot$ Olympiades Nationales de la Chimie (2023)} \hfill \textit{Toulouse, France}
+
+% ==========================================
+% PROJETS (Drone en dernier)
+% ==========================================
+\section{Projets}
+
+\noindent\textbf{Robot mobile autonome \og BoB\fg{}} $|$ \textit{Intel FPGA Cyclone V, C, NIOS II, Quartus} \hfill Jan. 2026 -- Mars 2026
+\begin{itemize}
+    \item Configuration d'un processeur NIOS II (50\,MHz) sur FPGA Cyclone V et génération des signaux de commande moteur.
+    \item Conception d'une machine à états sous Quartus pour la détection matérielle des fronts capteurs.
+    \item Gestion des interruptions apériodiques associées au joystick, au suivi de ligne optique et aux capteurs ultrasons.
+    \item Développement en C sous Eclipse des routines d'interruption et arrêt automatique en cas d'obstacle ($<$ 20\,cm).
+\end{itemize}
+
+\vspace{3pt}
+\noindent\textbf{Capteur PPG d'impulsions cardiaques} $|$ \textit{Conception analogique, Traitement du signal} \hfill Jan. 2026 -- Mai 2026
+\begin{itemize}
+    \item Dimensionnement d'une chaîne analogique d'amplification d'un signal PPG (photodiode) sur PSpice et validation à l'oscilloscope.
+    \item Conception d'un PCB sur mesure intégrant un filtre actif Sallen-Key pour éliminer le bruit haute fréquence.
+    \item Numérisation via CAN et réglage de l'échantillonnage pour assurer la fidélité du signal photodiode.
+    \item Implémentation d'algorithmes de traitement du signal pour mesurer la fréquence cardiaque en temps réel et repérer les arythmies.
+\end{itemize}
+
+\vspace{3pt}
+\noindent\textbf{Quadricoptère FPV 5 pouces} $|$ \textit{Systèmes embarqués, Filtrage, PID, Impression 3D} \hfill 2025 -- Aujourd'hui
+\begin{itemize}
+    \item Assemblage complet du drone (châssis carbone, brushless, STM32, LiPo) et modélisation/impression 3D de pièces (Fusion 360, TPU/PLA).
+    \item Analyse des logs de vol Blackbox à 2\,kHz sous Python pour identifier les vibrations et adapter le comportement dynamique.
+    \item Réglage et optimisation des filtres de bruit et correcteurs PID sous Betaflight pour stabiliser le vol.
+    \item Télépilote certifié EASA (A1/A3) : prise de vue cinématique en immersion et montage sous DaVinci Resolve.
+\end{itemize}
+
+% ==========================================
+% ENGAGEMENT ASSOCIATIF & LEADERSHIP
+% ==========================================
+\section{Engagement Associatif \& Leadership}
+
+\noindent\textbf{Président \& Co-fondateur -- Association TEAMNEPAL} \hfill 2025 -- 2026 \\
+\textit{Solidarité internationale \& Co-création audiovisuelle} \hfill \textit{Chapali, Népal \& Toulouse} \\
+Pilotage d'une équipe de 4 étudiants et gestion d'un budget de 9\,300\,\texteuro{} (FONJEP, N7DEV, Alumnis) pour une mission de 38 jours à l'école Victor Hugo Manjushree Vidyapith (VHMaVi), au nord de Katmandou : animation d'ateliers cinéma ODD, co-financement de la bibliothèque et rénovation du gymnase.
+
+\vspace{2.5pt}
+\noindent\textbf{Vice-Président -- Human7 \& Membre actif -- TVN7} \hfill Sept. 2025 -- Aujourd'hui \\
+\textit{Associations étudiantes de l'ENSEEIHT (Solidarité \& Vidéo)} \hfill \textit{Toulouse, France} \\
+Coordination d'actions solidaires à l'école (Course Rose, don du sang EFS, maraudes). Captation multicaméras, régies en direct et montage vidéo pour les événements de l'ENSEEIHT avec TVN7.
+
+% ==========================================
+% COMPÉTENCES TECHNIQUES (Drone en dernier)
+% ==========================================
+\section{Compétences Techniques}
+\noindent\hspace*{0.8em}\textbf{Électronique \& Automatique :} FPGA Intel Cyclone V, STM32, PSpice, correcteurs PID, onduleurs MLI, machines électriques \\
+\hspace*{0.8em}\textbf{Langages :} C, Python, C++, MATLAB, VHDL (notions) \\
+\hspace*{0.8em}\textbf{Outils \& CAO :} Fusion 360, impression 3D (TPU/PLA), Quartus Prime, Eclipse, Git, Betaflight, DaVinci Resolve, \LaTeX \\
+\hspace*{0.8em}\textbf{Drones \& Systèmes :} Télépilote certifié (EASA A1/A3), analyse de logs Blackbox (2\,kHz) \\
+\hspace*{0.8em}\textbf{Langues :} Français (Langue maternelle), Anglais (Courant -- C1), Allemand (Niveau A2/B1 -- DSD)
+
+% ==========================================
+% CENTRES D'INTÉRÊT
+% ==========================================
+\section{Centres d'Intérêt}
+\noindent\hspace*{0.8em}\textbf{Handball :} Compétition à niveau régional (10 ans en club). \\
+\hspace*{0.8em}\textbf{Cyclisme sur route :} Entraînements réguliers et sorties d'endurance en montagne (cols pyrénéens). \\
+\hspace*{0.8em}\textbf{Réalisation vidéo :} Cadrage, prise de vue aérienne et montage documentaire (DaVinci Resolve).
+
+\end{document}

@@ -121,38 +121,49 @@
   // --------------------------------------------------------------------------
   let revealObserver = null;
 
-  function initReveal() {
+  function initReveal(forceAll = false) {
     const revealElements = document.querySelectorAll('.reveal');
     if (!revealElements.length) return;
 
-    if ('IntersectionObserver' in window) {
-      if (revealObserver) {
-        revealObserver.disconnect();
-      }
-      revealObserver = new IntersectionObserver(
-        entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.05, rootMargin: '0px 0px 40px 0px' }
-      );
+    if (forceAll || !('IntersectionObserver' in window)) {
+      revealElements.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
 
+    if (revealObserver) {
+      revealObserver.disconnect();
+    }
+
+    revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
+    );
+
+    const checkVisible = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
       revealElements.forEach(el => {
+        if (el.classList.contains('is-visible')) return;
         const rect = el.getBoundingClientRect();
-        // Immediately reveal elements already inside or near viewport
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
+        if (rect.top <= vh + 120 && rect.bottom >= -120) {
           el.classList.add('is-visible');
-        } else if (!el.classList.contains('is-visible')) {
+          if (revealObserver) revealObserver.unobserve(el);
+        } else {
           revealObserver.observe(el);
         }
       });
-    } else {
-      revealElements.forEach(el => el.classList.add('is-visible'));
-    }
+    };
+
+    checkVisible();
+    // Safety pass after layout/scroll settles so cards never stay hidden/dimmed
+    setTimeout(checkVisible, 180);
+    setTimeout(checkVisible, 600);
   }
 
   // --------------------------------------------------------------------------
@@ -160,7 +171,23 @@
   //    Keeps the <video> playing without restart or pause when changing pages!
   // --------------------------------------------------------------------------
   function normalizePath(p) {
-    return p.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
+    return p.replace(/\/index\.html$/, '').replace(/\/$/, '') || '/';
+  }
+
+  function resolveRelativeUrls(rootEl, baseUrlObj) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll('img[src], source[src]').forEach(el => {
+      const val = el.getAttribute('src');
+      if (val && !val.startsWith('http://') && !val.startsWith('https://') && !val.startsWith('data:') && !val.startsWith('/')) {
+        el.setAttribute('src', new URL(val, baseUrlObj).href);
+      }
+    });
+    rootEl.querySelectorAll('a[href]').forEach(el => {
+      const val = el.getAttribute('href');
+      if (val && !val.startsWith('#') && !val.startsWith('http://') && !val.startsWith('https://') && !val.startsWith('mailto:') && !val.startsWith('tel:') && !val.startsWith('javascript:') && !val.startsWith('/')) {
+        el.setAttribute('href', new URL(val, baseUrlObj).href);
+      }
+    });
   }
 
   async function loadPage(targetUrl, push = true) {
@@ -177,57 +204,64 @@
     const currentMain = document.querySelector('main');
     if (currentMain) {
       currentMain.style.transition = 'opacity 0.12s ease';
-      currentMain.style.opacity = '0.35';
+      currentMain.style.opacity = '0.5';
     }
 
     try {
-      const response = await fetch(targetUrl);
+      const response = await fetch(targetObj.href);
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const text = await response.text();
 
       const parser = new DOMParser();
       const nextDoc = parser.parseFromString(text, 'text/html');
 
-      // 1. Update Title
+      // 1. Update Title & History URL before inserting elements
       if (nextDoc.title) {
         document.title = nextDoc.title;
       }
-
-      // 2. Replace Main
-      const nextMain = nextDoc.querySelector('main');
-      if (currentMain && nextMain) {
-        nextMain.style.opacity = '0';
-        nextMain.style.transition = 'opacity 0.22s ease';
-        currentMain.replaceWith(nextMain);
-        requestAnimationFrame(() => {
-          nextMain.style.opacity = '1';
-        });
+      if (push) {
+        history.pushState({ url: targetObj.href }, '', targetObj.href);
       }
 
-      // 3. Replace Footer
+      // 2. Update Page Styles
+      document.querySelectorAll('head style[data-pjax-style]').forEach(el => el.remove());
+      nextDoc.querySelectorAll('head style').forEach(s => {
+        const clonedStyle = s.cloneNode(true);
+        clonedStyle.setAttribute('data-pjax-style', 'true');
+        document.head.appendChild(clonedStyle);
+      });
+
+      // 3. Replace Main (with resolved relative URLs and guaranteed full opacity)
+      const nextMain = nextDoc.querySelector('main');
+      if (currentMain && nextMain) {
+        resolveRelativeUrls(nextMain, targetObj);
+        nextMain.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+        nextMain.style.opacity = '1';
+        nextMain.style.transition = 'opacity 0.2s ease';
+        currentMain.replaceWith(nextMain);
+      }
+
+      // 4. Replace Footer
       const currentFooter = document.querySelector('footer');
       const nextFooter = nextDoc.querySelector('footer');
       if (currentFooter && nextFooter) {
+        resolveRelativeUrls(nextFooter, targetObj);
         currentFooter.replaceWith(nextFooter);
       }
 
-      // 4. Update Header Nav (active state & links)
-      const currentNav = document.querySelector('.site-header .nav');
-      const nextNav = nextDoc.querySelector('.site-header .nav');
-      if (currentNav && nextNav) {
-        currentNav.innerHTML = nextNav.innerHTML;
-      }
-
-      // 5. Update History
-      if (push) {
-        history.pushState({ url: targetUrl }, '', targetUrl);
+      // 5. Update Header Nav & Brand
+      const currentHeader = document.querySelector('.site-header');
+      const nextHeader = nextDoc.querySelector('.site-header');
+      if (currentHeader && nextHeader) {
+        resolveRelativeUrls(nextHeader, targetObj);
+        currentHeader.innerHTML = nextHeader.innerHTML;
       }
 
       // 6. Scroll position
       if (targetObj.hash) {
         const anchor = document.querySelector(targetObj.hash);
         if (anchor) {
-          anchor.scrollIntoView({ behavior: 'smooth' });
+          anchor.scrollIntoView({ behavior: 'auto' });
         } else {
           window.scrollTo(0, 0);
         }
@@ -237,11 +271,14 @@
 
       // 7. Re-initialize features on the new DOM
       initLang();
-      initReveal();
+      initReveal(true);
 
     } catch (err) {
+      if (currentMain) {
+        currentMain.style.opacity = '1';
+      }
       // Fallback to normal navigation if fetch fails (e.g. file:// protocol restriction)
-      window.location.href = targetUrl;
+      window.location.href = targetObj.href;
     }
   }
 

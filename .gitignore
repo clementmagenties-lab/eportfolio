@@ -1,0 +1,16 @@
+# Fichiers privés & candidatures (ne pas publier sur GitHub Pages)
+candidatures/
+ressources/
+archives/
+
+# Fichiers macOS & temporaires LaTeX
+.DS_Store
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Capture d'écran brute lourde (remplacée par drone/drone_fleet.jpg)
+drone/drone.png

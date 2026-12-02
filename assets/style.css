@@ -353,6 +353,40 @@ main {
   display: block;
 }
 
+/* Listes techniques dans les tuiles projets & parcours */
+.tech-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tech-list li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.tech-list li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  color: var(--accent);
+  font-size: 10px;
+}
+.tech-list strong {
+  color: var(--ink);
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 /* Cartes Vidéo & Lecteurs YouTube */
 .video-wrapper {
   position: relative;
@@ -613,4 +647,54 @@ main {
 }
 .table-clean tr:hover td {
   background: rgba(255, 255, 255, 0.02);
+}
+
+/* =========================================
+   BANDEAU EN COURS DE REMPLISSAGE & PLACEHOLDERS
+   ========================================= */
+.wip-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: rgba(255, 196, 86, 0.12);
+  border: 1px solid rgba(255, 196, 86, 0.38);
+  color: #ffd98a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.wip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffbf47;
+  box-shadow: 0 0 10px rgba(255, 191, 71, 0.8);
+  flex-shrink: 0;
+}
+.media-placeholder {
+  width: 100%;
+  min-height: 240px;
+  padding: 28px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  color: var(--muted);
+}
+.media-placeholder strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+.media-placeholder span {
+  font-size: 13px;
+  max-width: 300px;
+  line-height: 1.5;
 }
