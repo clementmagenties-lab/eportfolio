@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr" class="lang-fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Réseaux de Transport HTB — Clément Magenties</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <!-- FOND VIDÉO GLOBAL -->
+  <div class="site-bg">
+    <video autoplay loop muted playsinline preload="auto" class="bg-video">
+      <source src="../assets/mavideo.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Accueil">
+      <span class="brand__dot"></span>
+      <span>Clément Magenties</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../index.html#projects" style="color:var(--accent);"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
+      <a href="../mobilite/index.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
+      <a href="../engagement/index.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
+      <a href="../ppp/index.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
+      <a href="../index.html#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
+      <a href="../index.html#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn" data-lang-switch="fr" aria-pressed="true">FR</button>
+        <button class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- EN-TÊTE -->
+    <div class="page-hero reveal">
+      <p class="eyebrow">
+        <span data-lang="fr">ENSEEIHT · S7 RÉSEAUX ÉLECTRIQUES · PLECS</span>
+        <span data-lang="en">ENSEEIHT · S7 ELECTRICAL GRIDS · PLECS</span>
+      </p>
+      <h1>
+        <span data-lang="fr">Réseaux de Transport HTB : Compensation &amp; Tenue en Tension</span>
+        <span data-lang="en">High-Voltage Grids: Unbalance &amp; Reactive Power Compensation</span>
+      </h1>
+      <p class="hero__lead">
+        <span data-lang="fr">Deux bureaux d'études sur les réseaux de transport haute tension : équilibrage d'une sous-station ferroviaire 25 kV sur un réseau 90 kV (pont de Steinmetz) et régulation de tension sur une ligne 220 kV / 500 MW.</span>
+        <span data-lang="en">Two high-voltage transmission studies in PLECS: balancing a single-phase 25 kV railway substation on a 90 kV grid (Steinmetz circuit) and closed-loop voltage regulation on a 220 kV / 500 MW transmission line.</span>
+      </p>
+    </div>
+
+    <!-- CARTE 1 : BE1 SOUS-STATION FERROVIAIRE & STEINMETZ -->
+    <div class="split-card reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">1. Sous-station Ferroviaire 25 kV &amp; Pont de Steinmetz</span>
+          <span data-lang="en">1. 25 kV Railway Substation &amp; Steinmetz Compensation</span>
+        </h2>
+        <p>
+          <span data-lang="fr">Une sous-station ferroviaire monophasée (18 MW) raccordée entre deux phases d'un réseau triphasé 90 kV génère un courant inverse important. Sans compensation, nos simulations PLECS donnent un taux de déséquilibre en tension de <strong>3,76 %</strong>, bien au-dessus de la limite RTE de 1 %.</span>
+          <span data-lang="en">A single-phase 18 MW railway substation connected across two phases of a 90 kV three-phase grid draws a strong negative-sequence current. Uncompensated PLECS simulations yield a <strong>3.76%</strong> voltage unbalance, exceeding RTE's 1% grid code limit.</span>
+        </p>
+        <p>
+          <span data-lang="fr">Par décomposition de Fortescue, nous avons dimensionné un pont de Steinmetz placé en amont du transformateur. Le courant inverse passe de 119 A à 8,8 A et le taux de déséquilibre chute à <strong>0,28 %</strong>, rendant le raccordement conforme aux exigences RTE.</span>
+          <span data-lang="en">Using Fortescue symmetrical components, we sized an upstream Steinmetz compensator. Negative-sequence current dropped from 119 A to 8.8 A and voltage unbalance fell to <strong>0.28%</strong>, bringing the connection into compliance with RTE standards.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="steinmetz_plecs.png" alt="Courants triphasés équilibrés sous PLECS après compensation par pont de Steinmetz">
+      </div>
+    </div>
+
+    <!-- CARTE 2 : BE2 LIGNE 220 kV SANS COMPENSATION -->
+    <div class="split-card split-card--reverse reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">2. Ligne 220 kV (150 km) : Limite de Puissance &amp; Effondrement</span>
+          <span data-lang="en">2. 220 kV Line (150 km): Power Limit &amp; Voltage Collapse</span>
+        </h2>
+        <p>
+          <span data-lang="fr">Étude d'une ligne radiale de 150 km devant transporter jusqu'à 500 MW, modélisée en π sous PLECS (réactance 60 Ω, résistance 3 Ω et capacités de ligne).</span>
+          <span data-lang="en">Analysis of a 150 km radial 220 kV transmission line feeding up to 500 MW, modeled as a π-section in PLECS (60 Ω reactance, 3 Ω resistance, and line capacitances).</span>
+        </p>
+        <p>
+          <span data-lang="fr">Sans compensation, la caractéristique <em>U<sub>B</sub> = f(P)</em> montre une légère surtension à vide (222,7 kV) due aux capacités, puis une chute rapide de la tension : la puissance transmissible plafonne à <strong>388 MW</strong> avant effondrement de tension.</span>
+          <span data-lang="en">Without compensation, the <em>U<sub>B</sub> = f(P)</em> nose curve reveals light-load overvoltage (222.7 kV) from line capacitance, followed by a steep voltage drop capping transferable power at <strong>388 MW</strong> before voltage collapse.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="ligne_220kv_ub.png" alt="Courbe caractéristique UB en fonction de la puissance active montrant l'effondrement de tension">
+      </div>
+    </div>
+
+    <!-- CARTE 3 : BE2 RÉGULATION EN BOUCLE FERMÉE -->
+    <div class="split-card reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">3. Régulation de Tension par Compensateur Synchrone</span>
+          <span data-lang="en">3. Closed-Loop Voltage Regulation via Synchronous Condenser</span>
+        </h2>
+        <p>
+          <span data-lang="fr">Pour atteindre les 500 MW tout en maintenant la tension nominale en bout de ligne, un compensateur synchrone (230 MVA) piloté par un correcteur PI a été intégré sous PLECS.</span>
+          <span data-lang="en">To transmit the full 500 MW while holding rated bus voltage, a 230 MVA synchronous condenser controlled by a PI loop was added in PLECS.</span>
+        </p>
+        <p>
+          <span data-lang="fr">Sur quatre paliers de charge (0 à 500 MW), le compensateur absorbe du réactif à vide (−10 MVAr) et en injecte à pleine charge (+200 MVAr), maintenant <em>U<sub>B</sub></em> à <strong>220 kV</strong> avec un angle de transport final de 39,6°. La comparaison avec le modèle idéal a également permis de quantifier l'impact réel des pertes Joule en ligne.</span>
+          <span data-lang="en">Across four load steps (0 to 500 MW), the condenser absorbs reactive power at no-load (−10 MVAr) and injects +200 MVAr at full load, holding <em>U<sub>B</sub></em> steady at <strong>220 kV</strong> (load angle 39.6°) while highlighting the impact of line resistance losses.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="regulation_220kv.png" alt="Maintien de la tension à 220 kV sur 4 paliers de charge jusqu'à 500 MW sous PLECS">
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer page-container" style="padding-top:20px;">
+    <span>© 2026 Clément Magenties</span>
+    <span>ENSEEIHT · 3EA · Réseaux Électriques</span>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>

@@ -3,47 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Convertisseurs Statiques &amp; MLI — Clément Magenties</title>
+  <title>Convertisseurs &amp; MLI — Clément Magenties</title>
   <link rel="stylesheet" href="../assets/style.css">
-  <style>
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 20px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 8px 16px;
-    }
-    .formula-box {
-      padding: 14px 18px;
-      margin: 14px 0;
-      border-radius: 12px;
-      background: rgba(130, 170, 255, 0.08);
-      border: 1px solid rgba(130, 170, 255, 0.22);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13.5px;
-      color: #dbeafe;
-      text-align: center;
-    }
-    .full-card {
-      padding: 36px 40px;
-      border-radius: var(--radius);
-      margin-bottom: 32px;
-    }
-    .full-card h2 {
-      margin: 0 0 12px;
-      font-size: 24px;
-      font-weight: 800;
-    }
-    .full-card p {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-    @media (max-width: 768px) {
-      .full-card { padding: 24px 20px; }
-    }
-  </style>
 </head>
 <body>
   <!-- FOND VIDÉO CONTINU -->
@@ -63,7 +24,7 @@
       <a href="../index.html#projects" style="color:var(--accent);"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
       <a href="../mobilite/index.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
       <a href="../engagement/index.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
-      <!-- <a href="../ppp/index.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a> -->
+      <a href="../ppp/index.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
       <a href="../index.html#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
       <a href="../index.html#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
     </nav>
@@ -79,190 +40,101 @@
     <!-- EN-TÊTE -->
     <div class="page-hero reveal">
       <p class="eyebrow">
-        <span data-lang="fr">ENSEEIHT · ÉLECTRONIQUE DE PUISSANCE · S7 OPTION ÉNERGIE</span>
-        <span data-lang="en">ENSEEIHT · POWER ELECTRONICS · S7 ENERGY OPTION</span>
+        <span data-lang="fr">ENSEEIHT · S7 OPTION ÉNERGIE · ÉLECTRONIQUE DE PUISSANCE</span>
+        <span data-lang="en">ENSEEIHT · S7 ENERGY OPTION · POWER ELECTRONICS</span>
       </p>
       <h1>
-        <span data-lang="fr">Convertisseurs Statiques : Onduleurs MLI &amp; Hacheur Dévolteur</span>
-        <span data-lang="en">Static Power Converters: PWM Inverters &amp; Buck Converter</span>
+        <span data-lang="fr">Onduleurs MLI &amp; Convertisseurs Statiques</span>
+        <span data-lang="en">PWM Inverters &amp; Static Power Converters</span>
       </h1>
       <p class="hero__lead">
-        <span data-lang="fr">Conception, commande par Modulation de Largeur d'Impulsion (MLI), dimensionnement du filtrage LC, modélisation électrothermique sous PLECS et caractérisation expérimentale sur banc de puissance 3 kW / 250 V DC avec calcul rigoureux d'incertitudes.</span>
-        <span data-lang="en">Design, Pulse-Width Modulation (PWM) control, LC filter sizing, electrothermal loss modeling in PLECS, and experimental characterization on a 3 kW / 250 V DC test bench with full measurement uncertainty propagation.</span>
+        <span data-lang="fr">Dimensionnement et simulation sous PLECS d'un convertisseur ferroviaire 1,5 MW (25 kV/50 Hz vers 15 kV/16,66 Hz) et essais sur banc de puissance 3 kW / 250 V DC.</span>
+        <span data-lang="en">Design and PLECS simulation of a 1.5 MW railway converter (25 kV/50 Hz to 15 kV/16.66 Hz) alongside experimental tests on a 3 kW / 250 V DC power bench.</span>
       </p>
-
-      <!-- MÉTRIQUES CLÉS -->
-      <div class="metrics-row">
-        <div class="metric-box">
-          <span class="metric-val">3 kW</span>
-          <span class="metric-label"><span data-lang="fr">Banc de puissance 250 V DC</span><span data-lang="en">250 V DC Power Test Bench</span></span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-val">PLECS</span>
-          <span class="metric-label"><span data-lang="fr">Modèles XML IGBT 2MBI100VA</span><span data-lang="en">IGBT 2MBI100VA XML Models</span></span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-val">6 mH / 70 µF</span>
-          <span class="metric-label"><span data-lang="fr">Filtrage LC · Rth = 0,12 K/W</span><span data-lang="en">LC Filter · Rth = 0.12 K/W</span></span>
-        </div>
-        <div class="metric-box">
-          <span class="metric-val">√2 ≈ 1,41</span>
-          <span class="metric-label"><span data-lang="fr">Ratio pertes comm. (3 vs 1,5 kW)</span><span data-lang="en">Switching loss ratio (3 vs 1.5 kW)</span></span>
-        </div>
-      </div>
     </div>
 
-    <!-- VOLET 1 : ONDULEURS MONOPHASÉS & MLI -->
+    <!-- CARTE 1 : BE ONDULEUR FERROVIAIRE 15 kV -->
     <div class="split-card reveal">
       <div class="split-card__content">
         <h2>
-          <span data-lang="fr">1. Onduleurs Monophasés &amp; Commande MLI</span>
-          <span data-lang="en">1. Single-Phase Inverters &amp; PWM Control</span>
+          <span data-lang="fr">Convertisseur Ferroviaire 25 kV → 15 kV (BE PLECS)</span>
+          <span data-lang="en">25 kV → 15 kV Railway Converter (PLECS Project)</span>
         </h2>
         <p>
-          <span data-lang="fr">Synthèse et comparaison des trois architectures fondamentales d'onduleurs monophasés pilotés en <strong>MLI sinus-triangle</strong> (cellule 1 bras, pont en H bipolaire et pont en H unipolaire).</span>
-          <span data-lang="en">Synthesis and comparison of the three fundamental single-phase inverter topologies driven by <strong>sine-triangle PWM</strong> (half-bridge leg, bipolar H-bridge, and unipolar H-bridge).</span>
+          <span data-lang="fr">Pour un centre d'essais TGV et ICE sur la LGV Est, l'objectif du bureau d'études était de concevoir une alimentation de 1,5 MW convertissant le réseau français 25 kV / 50 Hz vers le standard ferroviaire allemand et suisse 15 kV / 16,66 Hz.</span>
+          <span data-lang="en">For a TGV and ICE test facility on the LGV Est line, this engineering study focused on sizing a 1.5 MW power supply converting the French 25 kV / 50 Hz grid into the German/Swiss 15 kV / 16.66 Hz railway standard.</span>
         </p>
-        <ul class="tech-list" style="margin-bottom: 0;">
-          <li>
-            <span data-lang="fr"><strong>Degrés de liberté :</strong> la fréquence du signal modulant fixe la fondamentale (ex. 50 Hz) et l'indice <code>m_a = v_ref_max / v_tri_max</code> règle son amplitude.</span>
-            <span data-lang="en"><strong>Degrees of freedom:</strong> modulating frequency sets the output fundamental (e.g. 50 Hz) and amplitude index <code>m_a = v_ref_max / v_tri_max</code> controls its magnitude.</span>
-          </li>
-          <li>
-            <span data-lang="fr"><strong>Zone linéaire &amp; surmodulation :</strong> linéarité garantie pour <code>0 ≤ m_a ≤ 1</code> ; au-delà, disparition d'impulsions et hausse du taux de distorsion harmonique (THD).</span>
-            <span data-lang="en"><strong>Linearity &amp; overmodulation:</strong> linear control holds for <code>0 ≤ m_a ≤ 1</code>; beyond that, pulse dropping occurs and Total Harmonic Distortion (THD) rises.</span>
-          </li>
-          <li>
-            <span data-lang="fr"><strong>Conventions de porteuse :</strong> équivalence entre porteuse centrée (-10 V / +10 V) et convention numérique décalée (0 à 1) adaptée aux timers PWM de microcontrôleurs.</span>
-            <span data-lang="en"><strong>Carrier conventions:</strong> equivalence between centered theoretical carriers (-10 V / +10 V) and shifted digital timers (0 to 1) used in microcontrollers.</span>
-          </li>
-        </ul>
+        <p>
+          <span data-lang="fr">À partir d'un bus continu de 2 800 V, l'onduleur en pont complet à IGCT est piloté en MLI trois niveaux (fréquence apparente de 900 Hz). Un filtre LC de sortie (3,27 mH / 268 µF) permet d'extraire une tension et un courant sinusoïdaux à 16,66 Hz avec une ondulation sous les 5 %.</span>
+          <span data-lang="en">From a 2,800 V DC bus, a full-bridge IGCT inverter driven with 3-level PWM (900 Hz apparent switching frequency) feeds an LC output filter (3.27 mH / 268 µF) to deliver a clean 16.66 Hz sine wave with under 5% ripple.</span>
+        </p>
       </div>
-      <div class="split-card__media">
-        <img src="mli_cover.svg" alt="Schéma de commande MLI sinus-triangle et filtrage LC">
+      <div class="split-card__media split-card__media--plot">
+        <img src="mli_waveforms.png" alt="Formes d'ondes PLECS de l'onduleur MLI trois niveaux et du courant filtré">
       </div>
     </div>
 
-    <!-- TABLEAU COMPARATIF DES 3 TOPOLOGIES -->
-    <div class="full-card glass-panel reveal">
+    <!-- SCHÉMA COMPLET PLECS -->
+    <div class="figure-card glass-panel reveal">
       <h2>
-        <span data-lang="fr">Comparaison des Architectures d'Onduleurs Monophasés</span>
-        <span data-lang="en">Comparison of Single-Phase Inverter Topologies</span>
+        <span data-lang="fr">Chaîne Complète sous PLECS</span>
+        <span data-lang="en">Full Converter Architecture in PLECS</span>
       </h2>
-      <div class="table-wrap">
-        <table class="table-clean">
-          <thead>
-            <tr>
-              <th><span data-lang="fr">Critère</span><span data-lang="en">Criterion</span></th>
-              <th><span data-lang="fr">Cellule 1 bras</span><span data-lang="en">Single Leg (Half-Bridge)</span></th>
-              <th><span data-lang="fr">Pont en H bipolaire</span><span data-lang="en">Bipolar H-Bridge</span></th>
-              <th><span data-lang="fr">Pont en H unipolaire</span><span data-lang="en">Unipolar H-Bridge</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong><span data-lang="fr">Commande</span><span data-lang="en">Modulation</span></strong></td>
-              <td><span data-lang="fr">1 comparateur (v_ref vs v_tri)</span><span data-lang="en">1 comparator (v_ref vs v_tri)</span></td>
-              <td><span data-lang="fr">1 comparateur (v_ref vs v_tri)</span><span data-lang="en">1 comparator (v_ref vs v_tri)</span></td>
-              <td><span data-lang="fr">Commandes disjointes (+v_ref / -v_ref ou offset +0,5)</span><span data-lang="en">Independent legs (+v_ref / -v_ref or +0.5 offset)</span></td>
-            </tr>
-            <tr>
-              <td><strong><span data-lang="fr">Niveaux de sortie</span><span data-lang="en">Output Levels</span></strong></td>
-              <td><span data-lang="fr">2 niveaux : 0 et +E</span><span data-lang="en">2 levels: 0 and +E</span></td>
-              <td><span data-lang="fr">2 niveaux : -E et +E</span><span data-lang="en">2 levels: -E and +E</span></td>
-              <td><span data-lang="fr">3 niveaux : -E, 0 et +E</span><span data-lang="en">3 levels: -E, 0, and +E</span></td>
-            </tr>
-            <tr>
-              <td><strong><span data-lang="fr">Amplitude du fondamental</span><span data-lang="en">Fundamental Amplitude</span></strong></td>
-              <td><span data-lang="fr">m_a × E/2 (+ composante DC E/2)</span><span data-lang="en">m_a × E/2 (+ DC offset E/2)</span></td>
-              <td>m_a × E</td>
-              <td>m_a × E</td>
-            </tr>
-            <tr>
-              <td><strong><span data-lang="fr">1er paquet harmonique HF</span><span data-lang="en">1st HF Harmonic Band</span></strong></td>
-              <td><span data-lang="fr">f_c (fréquence de découpage)</span><span data-lang="en">f_sw (switching frequency)</span></td>
-              <td>f_c</td>
-              <td><span data-lang="fr">2 × f_c (fréquence apparente doublée)</span><span data-lang="en">2 × f_sw (doubled apparent frequency)</span></td>
-            </tr>
-            <tr>
-              <td><strong><span data-lang="fr">Filtre d'entrée DC</span><span data-lang="en">DC Input Filter</span></strong></td>
-              <td>HF + BF</td>
-              <td>HF + BF (2f)</td>
-              <td>HF + shunt BF (2f)</td>
-            </tr>
-          </tbody>
-        </table>
+      <p>
+        <span data-lang="fr">Modélisation complète de l'alimentation : sous-station 25 kV avec inductance de court-circuit, transformateur abaisseur, pont redresseur à diodes, double filtre DC (basse fréquence à 33,3 Hz et haute fréquence), onduleur IGCT, filtre de sortie et transformateur élévateur 15 kV.</span>
+        <span data-lang="en">Full converter model in PLECS: 25 kV substation with source inductance, step-down transformer, diode rectifier, dual DC-link filter (33.3 Hz notch + HF stage), IGCT inverter, LC output filter, and 15 kV step-up transformer.</span>
+      </p>
+      <div class="figure-card__media">
+        <img src="mli_schema_plecs.png" alt="Schéma PLECS complet du convertisseur ferroviaire 25 kV vers 15 kV">
       </div>
     </div>
 
-    <!-- VOLET 2 & 3 : FILTRAGE LC & PLECS -->
+    <!-- CARTE 2 : FILTRAGE & VALIDATION -->
     <div class="split-card split-card--reverse reveal">
       <div class="split-card__content">
         <h2>
-          <span data-lang="fr">2. Filtrage LC &amp; Simulation Électrothermique PLECS</span>
-          <span data-lang="en">2. LC Filter Sizing &amp; PLECS Electrothermal Simulation</span>
+          <span data-lang="fr">Filtrage Bus DC &amp; Validation en Charge</span>
+          <span data-lang="en">DC-Bus Filtering &amp; Load Validation</span>
         </h2>
         <p>
-          <span data-lang="fr"><strong>Dimensionnement du filtre LC :</strong> limitation de l'ondulation crête-à-crête du courant dans l'inductance (≈ 20 % du courant nominal) et de la tension aux bornes du condensateur (≈ 1 % de la tension nominale), avec un placement fréquentiel vérifiant <code>f_fond ≪ f_0 ≪ f_sw</code> pour préserver la phase utile tout en rejetant les harmoniques de découpage.</span>
-          <span data-lang="en"><strong>LC filter design:</strong> limiting peak-to-peak inductor current ripple (≈ 20% of nominal current) and capacitor voltage ripple (≈ 1% of nominal voltage), with resonant placement <code>f_fund ≪ f_0 ≪ f_sw</code> to avoid phase lag while rejecting switching harmonics.</span>
+          <span data-lang="fr">Côté bus continu, nous avons dimensionné un filtre double étage pour piéger la raie à 33,3 Hz liée à la puissance monophasée ainsi que les harmoniques du redresseur (100 Hz) et du découpage (900 Hz), vérifié par analyse fréquentielle (diagramme de Bode sous PLECS).</span>
+          <span data-lang="en">On the DC bus, we sized a two-stage filter to trap the 33.3 Hz single-phase ripple along with rectifier (100 Hz) and switching (900 Hz) harmonics, verified via PLECS AC Sweep frequency analysis.</span>
         </p>
-        <div class="formula-box">
-          ΔI_max = E / (2 · L · f_sw) &nbsp;&nbsp;|&nbsp;&nbsp; P_cond = α · V_ce,on · I &nbsp;&nbsp;|&nbsp;&nbsp; P_sw = f_sw · (E_on + E_off)
-        </div>
         <p>
-          <span data-lang="fr"><strong>Modélisation sous PLECS :</strong> simulation du hacheur dévolteur couplé aux descriptions thermiques constructeur XML (<code>2MBI100VA-120-50_IGBT.xml</code> et diode de roue libre <code>FWD.xml</code>), évaluant séparément pertes par conduction, pertes par commutation et pertes Joule dans la résistance série (DCR) de l'inductance.</span>
-          <span data-lang="en"><strong>PLECS modeling:</strong> buck converter simulation coupled with manufacturer XML thermal descriptions (<code>2MBI100VA-120-50_IGBT.xml</code> and freewheeling diode <code>FWD.xml</code>), separating conduction, switching, and inductor DCR copper losses.</span>
+          <span data-lang="fr">En simulant toute la plage de charge jusqu'au pire cas (25 kV en entrée et 100 A en sortie), la tension de sortie reste entre 13,7 kV et 17,1 kV, conforme aux limites SNCF (13 kV à 17,2 kV).</span>
+          <span data-lang="en">Across the full load range down to the worst case (25 kV input, 100 A output), the output voltage stays between 13.7 kV and 17.1 kV, within SNCF specifications (13 kV to 17.2 kV).</span>
         </p>
       </div>
-      <div class="split-card__media">
-        <div class="media-placeholder">
-          <strong><span data-lang="fr">Captures PLECS &amp; oscillogrammes</span><span data-lang="en">PLECS schematics &amp; scope captures</span></strong>
-          <span><span data-lang="fr">Modèles thermiques IGBT 2MBI100VA-120-50 &amp; FWD — captures de simulation à venir.</span><span data-lang="en">IGBT 2MBI100VA-120-50 &amp; FWD thermal models — simulation screenshots coming soon.</span></span>
-        </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="mli_entree_sortie.png" alt="Courants et tensions 50 Hz en entrée et 16,66 Hz en sortie sous PLECS">
       </div>
     </div>
 
-    <!-- VOLET 4 : CARACTÉRISATION EXPÉRIMENTALE 3 kW & 1,5 kW -->
+    <!-- CARTE 3 : BANC 3 kW & THERMIQUE -->
     <div class="split-card reveal">
       <div class="split-card__content">
         <h2>
-          <span data-lang="fr">3. Caractérisation Expérimentale (3 kW &amp; 1,5 kW)</span>
-          <span data-lang="en">3. Experimental Characterization (3 kW &amp; 1.5 kW)</span>
+          <span data-lang="fr">Banc de Puissance 3 kW &amp; Pertes Thermiques (TP)</span>
+          <span data-lang="en">3 kW Power Test Bench &amp; Thermal Losses (Lab)</span>
         </h2>
         <p>
-          <span data-lang="fr"><strong>Banc de puissance :</strong> alimentation continue 250 V DC, bras IGBT ARCEL, inductance <code>L1 = 6 mH</code>, condensateur <code>C1 = 70 µF</code>, charge résistive 100 % et thermocouple semelle-radiateur (<code>R_th = 0,12 K/W</code>).</span>
-          <span data-lang="en"><strong>Power test bench:</strong> 250 V DC bus, ARCEL IGBT leg, <code>L1 = 6 mH</code> inductor, <code>C1 = 70 µF</code> capacitor, 100% resistive load bank, and case-to-heatsink thermocouple (<code>R_th = 0.12 K/W</code>).</span>
+          <span data-lang="fr">En parallèle des simulations, j'ai manipulé sur un banc d'essai hacheur/onduleur jusqu'à 3 kW sous 250 V DC (bras IGBT, inductance 6 mH, condensateur 70 µF, charge résistive).</span>
+          <span data-lang="en">Alongside simulations, I worked on a 3 kW / 250 V DC buck/inverter lab test bench (IGBT leg, 6 mH inductor, 70 µF capacitor, resistive load bank).</span>
         </p>
-        <ul class="tech-list" style="margin-bottom: 0;">
-          <li>
-            <span data-lang="fr"><strong>Bilan de puissance &amp; incertitudes :</strong> mesures de <code>P_e</code>, <code>P_s</code> et rendement <code>η</code> via shunts 20 A (0,5 %), pince PR 30 (1 % + 2 mA), wattmètre Fluke (2 % + 6 digits), voltmètres numériques (0,5 % + 2 digits) et millivoltmètre analogique (1,5 % PE), avec propagation rigoureuse des incertitudes.</span>
-            <span data-lang="en"><strong>Power balance &amp; uncertainties:</strong> efficiency <code>η = P_s / P_e</code> measured using 20 A shunts (0.5%), PR 30 current probe (1% + 2 mA), Fluke wattmeter (2% + 6 digits), digital voltmeters (0.5% + 2 digits), and analog millivoltmeter (1.5% FS), with strict error propagation.</span>
-          </li>
-          <li>
-            <span data-lang="fr"><strong>Validation thermique &amp; séparation des pertes :</strong> en régime permanent (~1 h), <code>P_therm = (T_case − T_amb) / R_th</code>. Les droites <code>Pertes(f_dec)</code> isolent les pertes de conduction (ordonnée à l'origine) et l'énergie commutée par cycle (pente).</span>
-            <span data-lang="en"><strong>Thermal validation &amp; loss separation:</strong> at steady state (~1 h), <code>P_therm = (T_case − T_amb) / R_th</code>. Linear <code>Loss(f_sw)</code> curves separate conduction losses (y-intercept) from switching energy per cycle (slope).</span>
-          </li>
-          <li>
-            <span data-lang="fr"><strong>Loi d'échelle vérifiée :</strong> entre 3 kW et 1,5 kW à charge fixe, le rapport des pentes suit bien le rapport des courants commutés (facteur <code>√2 ≈ 1,41</code>).</span>
-            <span data-lang="en"><strong>Scaling law verified:</strong> between 3 kW and 1.5 kW at fixed load, the switching-loss slope ratio matches the switched current ratio (factor <code>√2 ≈ 1.41</code>).</span>
-          </li>
-        </ul>
+        <p>
+          <span data-lang="fr">Le couplage entre les bilans électriques, les mesures thermiques par thermocouple et la simulation électrothermique sous PLECS a permis de séparer les pertes par conduction des pertes par commutation en fonction de la fréquence de découpage.</span>
+          <span data-lang="en">Combining electrical power measurements, thermocouple thermal readings, and PLECS electrothermal models allowed separating conduction losses from switching losses as a function of switching frequency.</span>
+        </p>
       </div>
-      <div class="split-card__media">
-        <img src="mli_losses.svg" alt="Courbe expérimentale de séparation des pertes conduction et commutation en fonction de la fréquence de découpage">
+      <div class="split-card__media split-card__media--plot">
+        <img src="mli_bode.png" alt="Diagramme de Bode du filtre d'entrée sous PLECS montrant l'antirésonance à 33,3 Hz">
       </div>
-    </div>
-
-    <!-- BILAN -->
-    <div class="doc-quote reveal">
-      <span data-lang="fr">« Ce projet m'a permis de relier la théorie des convertisseurs statiques à la réalité d'un banc de puissance industriel : prise en compte de la métrologie et des incertitudes dans un bilan de rendement, couplage simulation PLECS / mesures par thermocouple, et compréhension fine du compromis entre fréquence de découpage, dimensionnement des filtres LC et pertes thermiques — au cœur des chaînes de traction et de l'énergie embarquée. »</span>
-      <span data-lang="en">"This project bridged power converter theory with industrial test-bench reality: accounting for metrology and measurement uncertainties in efficiency balances, coupling PLECS electrothermal simulations with thermocouple data, and mastering the core trade-off between switching frequency, LC filter sizing, and thermal losses — central to electric traction chains and embedded power systems."</span>
     </div>
   </main>
 
   <footer class="footer page-container" style="padding-top:20px;">
     <span>© 2026 Clément Magenties</span>
-    <span>ENSEEIHT · 3EA · Option Énergie (SEF)</span>
+    <span>ENSEEIHT · 3EA · S7 Énergie</span>
   </footer>
 
   <script src="../assets/main.js"></script>

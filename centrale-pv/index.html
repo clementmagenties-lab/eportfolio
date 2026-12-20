@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr" class="lang-fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Centrale Photovoltaïque 17,5 MWc — Clément Magenties</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <!-- FOND VIDÉO GLOBAL -->
+  <div class="site-bg">
+    <video autoplay loop muted playsinline preload="auto" class="bg-video">
+      <source src="../assets/mavideo.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Accueil">
+      <span class="brand__dot"></span>
+      <span>Clément Magenties</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../index.html#projects" style="color:var(--accent);"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
+      <a href="../mobilite/index.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
+      <a href="../engagement/index.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
+      <a href="../ppp/index.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
+      <a href="../index.html#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
+      <a href="../index.html#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn" data-lang-switch="fr" aria-pressed="true">FR</button>
+        <button class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- EN-TÊTE -->
+    <div class="page-hero reveal">
+      <p class="eyebrow">
+        <span data-lang="fr">ENSEEIHT · S7 TECHNOLOGIE DE L'ÉNERGIE ÉLECTRIQUE</span>
+        <span data-lang="en">ENSEEIHT · S7 ELECTRICAL ENERGY TECHNOLOGY</span>
+      </p>
+      <h1>
+        <span data-lang="fr">Dimensionnement d'une Centrale Photovoltaïque 17,5 MWc</span>
+        <span data-lang="en">Electrical Sizing of a 17.5 MWp Solar Power Plant</span>
+      </h1>
+      <p class="hero__lead">
+        <span data-lang="fr">Dimensionnement complet de la partie électrique d'un parc solaire au sol de 17,512 MWc, depuis les onduleurs basse tension (400 V) jusqu'au raccordement au réseau de distribution Enedis en 20 kV (normes NF C 13-200 et NF C 15-100).</span>
+        <span data-lang="en">End-to-end electrical design of a 17.512 MWp ground-mounted photovoltaic plant, from 400 V low-voltage inverters to the 20 kV Enedis grid connection (NF C 13-200 &amp; NF C 15-100 standards).</span>
+      </p>
+    </div>
+
+    <!-- CARTE 1 : ARCHITECTURE HTA -->
+    <div class="split-card reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">1. Architecture du Réseau HTA Privé (20 kV)</span>
+          <span data-lang="en">1. Private Medium-Voltage (20 kV) Collector Grid</span>
+        </h2>
+        <p>
+          <span data-lang="fr">La centrale regroupe 36 108 panneaux solaires répartis sur <strong>8 postes de transformation</strong> (2 000 kVA chacun) reliés à un poste de livraison commun. Pour optimiser les longueurs de tranchées et limiter l'échauffement mutuel des câbles, la collecte HTA est organisée en deux artères (PT1–PT3 et PT4–PT8).</span>
+          <span data-lang="en">The plant connects 36,108 PV modules across <strong>8 transformer substations</strong> (2,000 kVA each) feeding a single delivery station. To optimize trenching and thermal derating, the 20 kV collector network is split into two feeders (PT1–PT3 and PT4–PT8).</span>
+        </p>
+        <p>
+          <span data-lang="fr">Selon la norme NF C 13-200 (facteurs de pose enterrée, résistivité et température du sol), nous avons dimensionné chaque tronçon de câble aluminium (de 16 mm² en bout de ligne jusqu'à 150 mm² à l'arrivée au poste de livraison) ainsi que la liaison vers le poste source Enedis.</span>
+          <span data-lang="en">Following NF C 13-200 (buried installation, soil thermal resistivity, and temperature derating), we sized every underground aluminum cable segment (16 mm² at feeder ends up to 150 mm² at the delivery substation) and the grid export link to Enedis.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="plan_hta.png" alt="Plan annoté du réseau HTA privé reliant les 8 postes de transformation au poste de livraison">
+      </div>
+    </div>
+
+    <!-- CARTE 2 : POSTE DE LIVRAISON -->
+    <div class="split-card split-card--reverse reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">2. Poste de Livraison 20 kV &amp; Appareillage SM6</span>
+          <span data-lang="en">2. 20 kV Delivery Substation &amp; SM6 Switchgear</span>
+        </h2>
+        <p>
+          <span data-lang="fr">Le poste de livraison assure l'interface, le comptage et la protection vis-à-vis du réseau public Enedis (courant jeu de barres 462 A, courant de court-circuit maximal 8,66 kA).</span>
+          <span data-lang="en">The delivery substation handles metering, isolation, and fault protection at the Enedis grid interface (462 A busbar current, 8.66 kA maximum short-circuit current).</span>
+        </p>
+        <p>
+          <span data-lang="fr">À partir des catalogues constructeurs Schneider Electric (gamme SM6-24), nous avons sélectionné l'ensemble des cellules modulaires : interrupteurs-sectionneurs (IM), cellule de comptage (CM), protection par disjoncteur (DM1-A) au poste de livraison, et combinés interrupteur-fusibles (QM) pour les transformateurs.</span>
+          <span data-lang="en">Using Schneider Electric SM6-24 technical documentation, we specified the switchgear line-up: load-break switches (IM), metering unit (CM), circuit-breaker protection (DM1-A) at the delivery substation, and fuse-switch units (QM) protecting each transformer.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="poste_livraison.png" alt="Schéma unifilaire du poste de livraison 20 kV raccordé à Enedis">
+      </div>
+    </div>
+
+    <!-- CARTE 3 : PARTIE BASSE TENSION & PROTECTIONS -->
+    <div class="split-card reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">3. Chaîne Basse Tension (400 V) &amp; Calcul de Court-Circuit</span>
+          <span data-lang="en">3. Low-Voltage Stage (400 V) &amp; Short-Circuit Sizing</span>
+        </h2>
+        <p>
+          <span data-lang="fr">Chaque poste rassemble <strong>7 onduleurs triphasés de 330 kVA</strong> (476 A par onduleur, liaisons en cuivre 240 mm²). En raison du fort courant total côté 400 V (2 887 A), la liaison entre le transformateur et le TGBT est assurée par une gaine à barres préfabriquée de 3 200 A, limitant la chute de tension totale à 0,29 % (sous la limite de 1 %).</span>
+          <span data-lang="en">Each substation collects <strong>7 three-phase 330 kVA inverters</strong> (476 A each, 240 mm² copper cables). Due to the 2,887 A total current at 400 V, the transformer-to-switchboard link uses a 3,200 A busbar trunking system, keeping total voltage drop to 0.29% (well under 1%).</span>
+        </p>
+        <p>
+          <span data-lang="fr">Par la méthode des impédances (réseau amont, transformateur et gaine à barres), nous avons calculé un courant de court-circuit maximal de <strong>42 kA</strong> au TGBT, conduisant au choix des disjoncteurs Compact NSX630 N (50 kA) sur les départs onduleurs et Masterpact NW32 H1 (65 kA) en protection générale.</span>
+          <span data-lang="en">Using the impedance method (upstream grid, transformer, and busbar trunking), we calculated a <strong>42 kA</strong> peak short-circuit current at the LV switchboard, sizing Compact NSX630 N (50 kA) breakers for inverter feeders and a Masterpact NW32 H1 (65 kA) main breaker.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="schema_bt_onduleurs.png" alt="Schéma électrique basse tension 400 V avec transformateur 2000 kVA, gaine à barres et 7 onduleurs">
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer page-container" style="padding-top:20px;">
+    <span>© 2026 Clément Magenties</span>
+    <span>ENSEEIHT · 3EA · Technologie de l'Énergie</span>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>

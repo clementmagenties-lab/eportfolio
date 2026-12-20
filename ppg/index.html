@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr" class="lang-fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Moniteur Cardiaque PPG — Clément Magenties</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <!-- FOND VIDÉO GLOBAL -->
+  <div class="site-bg">
+    <video autoplay loop muted playsinline preload="auto" class="bg-video">
+      <source src="../assets/mavideo.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Accueil">
+      <span class="brand__dot"></span>
+      <span>Clément Magenties</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../index.html#projects" style="color:var(--accent);"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
+      <a href="../mobilite/index.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
+      <a href="../engagement/index.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
+      <a href="../ppp/index.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
+      <a href="../index.html#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
+      <a href="../index.html#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn" data-lang-switch="fr" aria-pressed="true">FR</button>
+        <button class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- EN-TÊTE -->
+    <div class="page-hero reveal">
+      <p class="eyebrow">
+        <span data-lang="fr">ENSEEIHT · PROJET OBJET CONNECTÉ · 3EA (1A/2A)</span>
+        <span data-lang="en">ENSEEIHT · CONNECTED OBJECT PROJECT · 3EA (YEAR 1/2)</span>
+      </p>
+      <h1>
+        <span data-lang="fr">Objet Connecté : Moniteur Cardiaque PPG</span>
+        <span data-lang="en">Connected Object: PPG Heart Rate Monitor</span>
+      </h1>
+      <p class="hero__lead">
+        <span data-lang="fr">Conception en équipe d'une chaîne complète d'acquisition et d'analyse du pouls par photopléthysmographie : carte analogique discrète soudée, convertisseur analogique-numérique 8 bits sur FPGA DE1-SoC et traitement numérique du signal sous MATLAB.</span>
+        <span data-lang="en">Team design of a full photoplethysmography (PPG) heart-rate acquisition chain: soldered discrete analog front-end PCB, 8-bit mixed-signal ADC on a DE1-SoC FPGA, and MATLAB digital signal processing.</span>
+      </p>
+    </div>
+
+    <!-- CARTE 1 : VUE D'ENSEMBLE DU BANC -->
+    <div class="split-card reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">1. Chaîne Matérielle Complète</span>
+          <span data-lang="en">1. Complete Hardware Acquisition Chain</span>
+        </h2>
+        <p>
+          <span data-lang="fr">L'objectif du projet était de mesurer le pouls optique au bout du doigt à l'aide d'un capteur vert SFH7070 (530 nm), puis d'amplifier, filtrer, numériser et exploiter ce signal physiologique très faible.</span>
+          <span data-lang="en">The goal was to capture the optical pulse at the fingertip using a 530 nm green SFH7070 sensor, then amplify, filter, digitize, and analyze this low-amplitude physiological signal.</span>
+        </p>
+        <p>
+          <span data-lang="fr">De gauche à droite sur le banc réel : la carte capteur + amplificateur discret, le filtre actif passe-bas, la carte CAN simple rampe, la carte FPGA Intel Cyclone V (DE1-SoC) et un Arduino Mega assurant le transfert série vers MATLAB pour enregistrer de longues séquences réelles.</span>
+          <span data-lang="en">From left to right on the hardware bench: optical sensor &amp; discrete amplifier PCB, active low-pass filter, single-slope ADC board, Intel Cyclone V FPGA (DE1-SoC), and an Arduino Mega streaming continuous recordings into MATLAB.</span>
+        </p>
+      </div>
+      <div class="split-card__media">
+        <img src="ppg_bench.jpg" alt="Banc matériel complet du moniteur cardiaque PPG : cartes analogiques, CAN, FPGA DE1-SoC et Arduino">
+      </div>
+    </div>
+
+    <!-- CARTE 2 : FRONT-END ANALOGIQUE & PCB -->
+    <div class="split-card split-card--reverse reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">2. Électronique Analogique : PSpice, PCB &amp; Filtrage</span>
+          <span data-lang="en">2. Analog Front-End: PSpice, Soldered PCB &amp; Filtering</span>
+        </h2>
+        <p>
+          <span data-lang="fr">La chaîne analogique a été dimensionnée sous PSpice puis soudée sur circuit imprimé : miroir de courant BJT pour alimenter la LED à 1 mA, amplificateur discret à 3 étages (MOSFET drain commun, paire différentielle BJT et émetteur suiveur) offrant une haute impédance d'entrée (613 kΩ) et une faible impédance de sortie (169 Ω).</span>
+          <span data-lang="en">The analog stage was designed in PSpice and soldered on PCB: a 1 mA BJT current-mirror LED driver followed by a 3-stage discrete transistor amplifier (common-drain MOSFET, BJT differential pair, emitter follower) achieving 613 kΩ input impedance and 169 Ω output impedance.</span>
+        </p>
+        <p>
+          <span data-lang="fr">Un filtre passe-bas actif Sallen-Key du second ordre (coupure mesurée à 11,1 Hz) rejette le bruit secteur 50 Hz et centre le signal autour de 1,25 V pour attaquer le CAN.</span>
+          <span data-lang="en">A 2nd-order Sallen-Key active low-pass filter (11.1 Hz measured cutoff) rejects 50 Hz mains noise and biases the output around 1.25 V for the ADC stage.</span>
+        </p>
+      </div>
+      <div class="split-card__media">
+        <img src="ppg_pcb_amp.jpg" alt="Carte PCB soudée de l'amplificateur discret et capteur optique vert SFH7070 en fonctionnement">
+      </div>
+    </div>
+
+    <!-- CARTE 3 : VALIDATION OSCILLO & CAN / FPGA -->
+    <div class="split-card reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">3. CAN Simple Rampe 8 Bits &amp; Logique FPGA</span>
+          <span data-lang="en">3. 8-Bit Single-Slope ADC &amp; FPGA Logic</span>
+        </h2>
+        <p>
+          <span data-lang="fr">La numérisation repose sur un convertisseur analogique-numérique simple rampe 8 bits réalisé en binôme : échantillonneur-bloqueur à NMOS tête-bêche (étude d'injection de charge, <em>C<sub>H</sub> = 180 nF</em>) et intégrateur analogique générant la rampe.</span>
+          <span data-lang="en">Digitization relies on an 8-bit single-slope mixed-signal ADC: a back-to-back NMOS sample-and-hold switch (with charge-injection study, <em>C<sub>H</sub> = 180 nF</em>) paired with an op-amp ramp generator.</span>
+        </p>
+        <p>
+          <span data-lang="fr">La partie numérique a été synthétisée sous Quartus Prime sur DE1-SoC (diviseur d'horloge, compteur 8 bits, détection de front comparateur et double registre tampon). Caractérisé sous MATLAB, le CAN fonctionne autour de 90 Hz sans code manquant (THD = 0,33 %).</span>
+          <span data-lang="en">The digital logic was synthesized in Quartus Prime on the DE1-SoC (clock divider, 8-bit counter, rising-edge comparator trigger, and double-buffered flip-flops). Characterized in MATLAB, it runs near 90 Hz with no missing codes (0.33% THD).</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--dark" style="padding: 12px;">
+        <img src="ppg_scope.png" alt="Capture oscilloscope Keysight du signal cardiaque PPG mesuré au bout du doigt">
+      </div>
+    </div>
+
+    <!-- SCHÉMA QUARTUS -->
+    <div class="figure-card glass-panel reveal">
+      <h2>
+        <span data-lang="fr">Architecture Numérique du CAN sous Quartus Prime</span>
+        <span data-lang="en">ADC Digital Logic in Quartus Prime</span>
+      </h2>
+      <p>
+        <span data-lang="fr">Schéma bloc synthétisé sur FPGA Cyclone V : division de l'horloge 50 MHz, compteur 8 bits (LPM_COUNTER), détecteur de front montant sur la sortie du comparateur et double mémorisation synchrone en fin de cycle.</span>
+        <span data-lang="en">Block schematic synthesized on Cyclone V FPGA: 50 MHz clock divider, 8-bit LPM_COUNTER, rising-edge comparator detector, and synchronized double-buffered output registers.</span>
+      </p>
+      <div class="figure-card__media">
+        <img src="ppg_quartus.png" alt="Schéma Quartus Prime du compteur 8 bits et des registres du CAN sur DE1-SoC">
+      </div>
+    </div>
+
+    <!-- CARTE 4 : TRAITEMENT NUMÉRIQUE MATLAB -->
+    <div class="split-card split-card--reverse reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">4. Traitement Numérique du Signal (MATLAB)</span>
+          <span data-lang="en">4. Digital Signal Processing (MATLAB)</span>
+        </h2>
+        <p>
+          <span data-lang="fr">Les enregistrements réels issus de notre CAN (6 s, 20 s et 50 s) ont ensuite été traités sous MATLAB : analyse spectrale de Welch, suppression des points aberrants, filtrage passe-bas RIF à phase linéaire (ordre 60, coupure à 6 Hz) et retrait de la dérive de ligne de base (filtre de Savitzky-Golay).</span>
+          <span data-lang="en">Real recordings captured from our ADC (6 s, 20 s, and 50 s) were processed in MATLAB: Welch PSD analysis, outlier removal, zero-phase 60th-order FIR low-pass filtering (6 Hz), and Savitzky-Golay baseline drift removal.</span>
+        </p>
+        <p>
+          <span data-lang="fr">À partir du signal filtré et de ses dérivées, la chaîne extrait la fréquence cardiaque (~70 bpm), évalue la régularité du rythme via un test statistique de détection d'arythmie (Neyman-Pearson et courbes ROC) et estime la vitesse d'onde de pouls.</span>
+          <span data-lang="en">From the clean PPG waveform and its derivatives, the pipeline extracts heart rate (~70 bpm), tests rhythm regularity via a Neyman-Pearson arrhythmia detector with ROC analysis, and estimates pulse wave velocity.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="ppg_tns_matlab.png" alt="Signal PPG réel filtré sous MATLAB avec détection des pics systoliques et dérivée première">
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer page-container" style="padding-top:20px;">
+    <span>© 2026 Clément Magenties</span>
+    <span>ENSEEIHT · 3EA · Objet Connecté PPG</span>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>

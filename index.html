@@ -26,7 +26,7 @@
       <a href="#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
       <a href="mobilite/index.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
       <a href="engagement/index.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
-      <!-- <a href="ppp/index.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a> -->
+      <a href="ppp/index.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
       <a href="#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
       <a href="#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
     </nav>
@@ -72,22 +72,22 @@
         <h2><span data-lang="fr">Ce que je construis</span><span data-lang="en">What I build</span></h2>
       </div>
 
-      <div class="projects-grid projects-grid--5">
+      <div class="projects-grid projects-grid--3">
         <!-- 01 : Convertisseurs Statiques & MLI -->
         <article class="project-card glass-panel reveal">
-          <a class="project-card__media" href="mli/index.html" aria-label="Projet Convertisseurs Statiques et MLI">
-            <img src="mli/mli_cover.svg" alt="Commande MLI sinus-triangle et banc de puissance 3 kW">
+          <a class="project-card__media project-card__media--plot" href="mli/index.html" aria-label="Projet Onduleurs MLI et Convertisseurs Statiques">
+            <img src="mli/mli_waveforms.png" alt="Formes d'ondes PLECS d'un onduleur de tension MLI trois niveaux">
           </a>
           <div class="project-card__body">
             <div class="project-card__meta"><span>01</span><span>ENSEEIHT · S7 ÉNERGIE</span></div>
             <h3><span data-lang="fr">Convertisseurs &amp; MLI</span><span data-lang="en">Converters &amp; PWM</span></h3>
             <p class="project-card__subtitle">
-              <span data-lang="fr">Onduleurs MLI, PLECS &amp; Banc 3 kW</span>
-              <span data-lang="en">PWM Inverters, PLECS &amp; 3 kW Test Bench</span>
+              <span data-lang="fr">Onduleur ferroviaire 15 kV &amp; Banc 3 kW</span>
+              <span data-lang="en">15 kV Railway Inverter &amp; 3 kW Bench</span>
             </p>
             <p>
-              <span data-lang="fr">Commande MLI sinus-triangle, filtrage LC, modélisation électrothermique IGBT sous PLECS et caractérisation expérimentale à 3 kW / 250 V DC avec calcul d'incertitudes.</span>
-              <span data-lang="en">Sine-triangle PWM control, LC filter sizing, PLECS electrothermal IGBT modeling, and 3 kW / 250 V DC bench characterization with uncertainty propagation.</span>
+              <span data-lang="fr">Dimensionnement sous PLECS d'un convertisseur MLI 1,5 MW (25 kV/50 Hz vers 15 kV/16,66 Hz) et essais thermiques sur banc IGBT 3 kW.</span>
+              <span data-lang="en">PLECS sizing of a 1.5 MW PWM converter (25 kV/50 Hz to 15 kV/16.66 Hz) and electrothermal testing on a 3 kW IGBT bench.</span>
             </p>
             <a class="text-link" href="mli/index.html">
               <span data-lang="fr">Explorer le projet →</span>
@@ -96,13 +96,105 @@
           </div>
         </article>
 
-        <!-- 02 : Robot BoB -->
+        <!-- 02 : Réseaux de Transport HTB -->
         <article class="project-card glass-panel reveal reveal--delay">
+          <a class="project-card__media project-card__media--plot" href="reseaux/index.html" aria-label="BE Réseaux de Transport HTB">
+            <img src="reseaux/steinmetz_plecs.png" alt="Courants triphasés compensés sous PLECS sur réseau 90 kV">
+          </a>
+          <div class="project-card__body">
+            <div class="project-card__meta"><span>02</span><span>ENSEEIHT · S7 RÉSEAUX</span></div>
+            <h3><span data-lang="fr">Réseaux de Transport HTB</span><span data-lang="en">HV Transmission Grids</span></h3>
+            <p class="project-card__subtitle">
+              <span data-lang="fr">Sous-station 90 kV &amp; Ligne 220 kV (PLECS)</span>
+              <span data-lang="en">90 kV Rail Substation &amp; 220 kV Line</span>
+            </p>
+            <p>
+              <span data-lang="fr">Compensation d'une sous-station ferroviaire 25 kV par pont de Steinmetz (déséquilibre ramené à 0,28 %) et régulation d'une ligne 220 kV / 500 MW.</span>
+              <span data-lang="en">Steinmetz unbalance compensation of a 25 kV railway substation (down to 0.28%) and closed-loop voltage regulation on a 220 kV / 500 MW line.</span>
+            </p>
+            <a class="text-link" href="reseaux/index.html">
+              <span data-lang="fr">Explorer le projet →</span>
+              <span data-lang="en">Explore project →</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 03 : Centrale Photovoltaïque 17,5 MWc -->
+        <article class="project-card glass-panel reveal">
+          <a class="project-card__media project-card__media--plot" href="centrale-pv/index.html" aria-label="BE Centrale Photovoltaïque 17,5 MWc">
+            <img src="centrale-pv/plan_hta.png" alt="Architecture du réseau HTA 20 kV de la centrale photovoltaïque">
+          </a>
+          <div class="project-card__body">
+            <div class="project-card__meta"><span>03</span><span>ENSEEIHT · S7 ÉNERGIE</span></div>
+            <h3><span data-lang="fr">Centrale PV 17,5 MWc</span><span data-lang="en">17.5 MWp Solar Plant</span></h3>
+            <p class="project-card__subtitle">
+              <span data-lang="fr">Dimensionnement BT 400 V → HTA 20 kV</span>
+              <span data-lang="en">LV 400 V → MV 20 kV Grid Design</span>
+            </p>
+            <p>
+              <span data-lang="fr">Étude électrique complète d'un parc solaire : 8 postes 2 000 kVA, câbles HTA NF C 13-200, cellules SM6-24, gaine à barres 3 200 A et calcul Icc 42 kA.</span>
+              <span data-lang="en">Full electrical sizing of a solar farm: eight 2,000 kVA substations, NF C 13-200 MV cables, SM6-24 switchgear, 3,200 A busbars, and 42 kA fault analysis.</span>
+            </p>
+            <a class="text-link" href="centrale-pv/index.html">
+              <span data-lang="fr">Explorer le projet →</span>
+              <span data-lang="en">Explore project →</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 04 : Automatique & Commande Numérique -->
+        <article class="project-card glass-panel reveal">
+          <a class="project-card__media project-card__media--plot" href="automatique/index.html" aria-label="BE Automatique et Commande Numérique">
+            <img src="automatique/analyse_z_poles.png" alt="Analyse en Z sous MATLAB de la position des pôles en boucle fermée">
+          </a>
+          <div class="project-card__body">
+            <div class="project-card__meta"><span>04</span><span>ENSEEIHT · S7 AUTOMATIQUE</span></div>
+            <h3><span data-lang="fr">Automatique &amp; Commande</span><span data-lang="en">Control &amp; Identification</span></h3>
+            <p class="project-card__subtitle">
+              <span data-lang="fr">Analyse en Z, Papillon MLI &amp; Identification</span>
+              <span data-lang="en">Z-Domain Control, PWM Throttle &amp; ID</span>
+            </p>
+            <p>
+              <span data-lang="fr">Correcteurs numériques P/PI sous Simulink, asservissement sur banc réel d'un papillon motorisé MLI et identification de systèmes bruités sous MATLAB.</span>
+              <span data-lang="en">Discrete P/PI control in Simulink, hardware-bench PID control of a PWM motorized throttle, and noisy system identification in MATLAB.</span>
+            </p>
+            <a class="text-link" href="automatique/index.html">
+              <span data-lang="fr">Explorer le projet →</span>
+              <span data-lang="en">Explore project →</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 05 : Objet Connecté — Moniteur Cardiaque PPG -->
+        <article class="project-card glass-panel reveal reveal--delay">
+          <a class="project-card__media" href="ppg/index.html" aria-label="Projet Objet Connecté Moniteur Cardiaque PPG">
+            <img src="ppg/ppg_bench.jpg" alt="Banc matériel complet du moniteur cardiaque PPG avec PCB, CAN et FPGA DE1-SoC">
+          </a>
+          <div class="project-card__body">
+            <div class="project-card__meta"><span>05</span><span>ENSEEIHT · 1A/2A</span></div>
+            <h3><span data-lang="fr">Moniteur Cardiaque PPG</span><span data-lang="en">PPG Heart Rate Monitor</span></h3>
+            <p class="project-card__subtitle">
+              <span data-lang="fr">Analogique, CAN 8 bits/FPGA &amp; TNS MATLAB</span>
+              <span data-lang="en">Analog PCB, 8-Bit FPGA ADC &amp; DSP</span>
+            </p>
+            <p>
+              <span data-lang="fr">Chaîne complète d'objet connecté : amplificateur discret et filtre Sallen-Key soudés, CAN simple rampe sur FPGA DE1-SoC et filtrage cardiaque sous MATLAB.</span>
+              <span data-lang="en">Full connected-object chain: soldered discrete amplifier &amp; Sallen-Key filter, single-slope ADC on DE1-SoC FPGA, and MATLAB cardiac signal processing.</span>
+            </p>
+            <a class="text-link" href="ppg/index.html">
+              <span data-lang="fr">Explorer le projet →</span>
+              <span data-lang="en">Explore project →</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 06 : Robot BoB -->
+        <article class="project-card glass-panel reveal">
           <a class="project-card__media" href="robot/index.html" aria-label="Projet Robot BoB">
             <img src="robot/robot_bob.jpg" alt="Projet Robot BoB ENSEEIHT">
           </a>
           <div class="project-card__body">
-            <div class="project-card__meta"><span>02</span><span>ENSEEIHT · 1A/2A</span></div>
+            <div class="project-card__meta"><span>06</span><span>ENSEEIHT · 1A/2A</span></div>
             <h3>Robot BoB</h3>
             <p class="project-card__subtitle">
               <span data-lang="fr">Pilotes C, FPGA &amp; Interruptions</span>
@@ -119,13 +211,13 @@
           </div>
         </article>
 
-        <!-- 03 : FPV Drone -->
+        <!-- 07 : FPV Drone -->
         <article class="project-card glass-panel reveal">
           <a class="project-card__media" href="drone/index.html" aria-label="Projet Drone FPV">
             <img src="drone/drone_fleet.jpg" alt="Flotte de drones et quadricoptère FPV 5 pouces">
           </a>
           <div class="project-card__body">
-            <div class="project-card__meta"><span>03</span><span>2026 · PERSO</span></div>
+            <div class="project-card__meta"><span>07</span><span>2026 · PERSO</span></div>
             <h3>FPV Drone</h3>
             <p class="project-card__subtitle">
               <span data-lang="fr">Contrôle de vol, PID &amp; Impression 3D</span>
@@ -142,13 +234,13 @@
           </div>
         </article>
 
-        <!-- 04 : Flywheel -->
-        <article class="project-card glass-panel reveal">
+        <!-- 08 : Flywheel -->
+        <article class="project-card glass-panel reveal reveal--delay">
           <a class="project-card__media" href="flywheel/index.html" aria-label="Projet Volant d'inertie">
             <img src="flywheel/flywheel_bench.jpg" alt="Banc expérimental de stockage par volant d'inertie">
           </a>
           <div class="project-card__body">
-            <div class="project-card__meta"><span>04</span><span>CPGE · TIPE</span></div>
+            <div class="project-card__meta"><span>08</span><span>CPGE · TIPE</span></div>
             <h3>Flywheel Energy</h3>
             <p class="project-card__subtitle">
               <span data-lang="fr">Stockage inertiel expérimental</span>
@@ -165,13 +257,13 @@
           </div>
         </article>
 
-        <!-- 05 : TEAMNEPAL -->
-        <article class="project-card glass-panel reveal reveal--delay">
+        <!-- 09 : TEAMNEPAL -->
+        <article class="project-card glass-panel reveal">
           <a class="project-card__media" href="nepal/index.html" aria-label="Projet Solidaire Népal">
             <img src="nepal/nepal_prayer_flags.jpg" alt="Drapeaux de prières tibétains et collines de Chapali au Népal">
           </a>
           <div class="project-card__body">
-            <div class="project-card__meta"><span>05</span><span>TEAMNEPAL · 2026</span></div>
+            <div class="project-card__meta"><span>09</span><span>TEAMNEPAL · 2026</span></div>
             <h3>Nepal</h3>
             <p class="project-card__subtitle">
               <span data-lang="fr">Solidarité, Cinéma ODD &amp; Numérique</span>
@@ -197,7 +289,7 @@
         <h2><span data-lang="fr">Mobilité &amp; Engagement</span><span data-lang="en">Mobility &amp; Engagement</span></h2>
       </div>
 
-      <div class="projects-grid">
+      <div class="projects-grid projects-grid--3">
         <!-- TUILE 1 : MOBILITÉ INTERNATIONALE -->
         <article class="project-card glass-panel reveal">
           <div class="project-card__body">
@@ -242,7 +334,27 @@
           </div>
         </article>
 
-        <!-- TUILE 3 : PPP (suspendue temporairement) -->
+        <!-- TUILE 3 : PPP -->
+        <article class="project-card glass-panel reveal">
+          <div class="project-card__body">
+            <div class="project-card__meta">
+              <span>PARCOURS SEF · ORIENTATION</span>
+            </div>
+            <h3><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></h3>
+            <p class="project-card__subtitle">
+              <span data-lang="fr">Énergie Embarquée, MLI &amp; Chaînes de Traction</span>
+              <span data-lang="en">Embedded Energy, PWM &amp; Traction Chains</span>
+            </p>
+            <p>
+              <span data-lang="fr">Mon projet personnel et professionnel autour du parcours SEF : électronique de puissance, réseaux, chaînes de traction/d'énergie et mobilité internationale.</span>
+              <span data-lang="en">My career roadmap through the SEF track: power electronics, electrical grids, electric traction/energy chains, and international mobility.</span>
+            </p>
+            <a class="text-link" href="ppp/index.html">
+              <span data-lang="fr">Voir le projet PPP →</span>
+              <span data-lang="en">View PPP project →</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 

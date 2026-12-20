@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr" class="lang-fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Automatique &amp; Commande Numérique — Clément Magenties</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <!-- FOND VIDÉO GLOBAL -->
+  <div class="site-bg">
+    <video autoplay loop muted playsinline preload="auto" class="bg-video">
+      <source src="../assets/mavideo.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Accueil">
+      <span class="brand__dot"></span>
+      <span>Clément Magenties</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../index.html#projects" style="color:var(--accent);"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
+      <a href="../mobilite/index.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
+      <a href="../engagement/index.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
+      <a href="../ppp/index.html"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
+      <a href="../index.html#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
+      <a href="../index.html#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn" data-lang-switch="fr" aria-pressed="true">FR</button>
+        <button class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- EN-TÊTE -->
+    <div class="page-hero reveal">
+      <p class="eyebrow">
+        <span data-lang="fr">ENSEEIHT · S7 AUTOMATIQUE DES SYSTÈMES LINÉAIRES</span>
+        <span data-lang="en">ENSEEIHT · S7 LINEAR CONTROL SYSTEMS</span>
+      </p>
+      <h1>
+        <span data-lang="fr">Automatique : Identification &amp; Commande Numérique</span>
+        <span data-lang="en">Control Engineering: System Identification &amp; Digital Control</span>
+      </h1>
+      <p class="hero__lead">
+        <span data-lang="fr">Travaux pratiques et bureaux d'études du semestre 7 : asservissement numérique en transformée en Z sous MATLAB/Simulink, commande sur banc réel d'un papillon motorisé alimenté en MLI et identification de systèmes bruités.</span>
+        <span data-lang="en">Semester 7 control labs and studies: discrete-time Z-transform control in MATLAB/Simulink, real-bench PID control of a PWM-driven motorized throttle, and noisy system identification.</span>
+      </p>
+    </div>
+
+    <!-- CARTE 1 : ANALYSE EN Z -->
+    <div class="split-card reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">1. Systèmes Échantillonnés &amp; Correcteurs en Z</span>
+          <span data-lang="en">1. Sampled-Data Systems &amp; Z-Domain Controllers</span>
+        </h2>
+        <p>
+          <span data-lang="fr">Étude sous MATLAB/Simulink d'un asservissement numérique avec bloqueur d'ordre 0. Nous avons analysé l'impact de la position des pôles dans le plan Z (du premier ordre stable à la réponse pile en <em>z = 0</em>, puis aux oscillations et à l'instabilité hors du cercle unité) ainsi que le rôle de la période d'échantillonnage <em>T<sub>e</sub></em> sur le gain maximal admissible.</span>
+          <span data-lang="en">MATLAB/Simulink study of a digital feedback loop with a zero-order hold. We evaluated Z-plane pole placement (from damped response to deadbeat response at <em>z = 0</em>, oscillations, and instability outside the unit circle) and the impact of sampling period <em>T<sub>e</sub></em> on stability margins.</span>
+        </p>
+        <p>
+          <span data-lang="fr">Des correcteurs numériques P puis PI (méthode de ZDAN) ont ensuite été synthétisés sous forme d'équations récurrentes pour annuler l'erreur statique tout en maîtrisant le temps de réponse et le dépassement.</span>
+          <span data-lang="en">Discrete P and PI controllers (ZDAN method) were then synthesized as difference equations to eliminate steady-state error while controlling settling time and overshoot.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="analyse_z_poles.png" alt="Courbes MATLAB des réponses indicielles selon la position du pôle z1 dans le plan Z">
+      </div>
+    </div>
+
+    <!-- CARTE 2 : PAPILLON MOTORISÉ MLI -->
+    <div class="split-card split-card--reverse reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">2. Asservissement d'un Papillon Motorisé (Banc Réel)</span>
+          <span data-lang="en">2. Motorized Throttle Position Control (Hardware Bench)</span>
+        </h2>
+        <p>
+          <span data-lang="fr">Modélisation, identification paramétrique et asservissement en position d'un papillon motorisé automobile (moteur à courant continu alimenté par amplificateur MLI, réducteur 1/24, ressort de rappel et double capteur potentiométrique).</span>
+          <span data-lang="en">Modeling, open-loop parameter identification, and closed-loop position control of an automotive motorized throttle (DC motor driven by a PWM amplifier, 1:24 gearbox, return spring, and dual potentiometer sensor).</span>
+        </p>
+        <p>
+          <span data-lang="fr">Après identification expérimentale en boucle ouverte, nous avons calculé et implanté des correcteurs analogiques P, PI et PID, puis validé les réponses indicielles directement à l'oscilloscope sur le banc d'essai.</span>
+          <span data-lang="en">Following open-loop bench identification, we calculated and implemented analog P, PI, and PID controllers, verifying step responses directly on an oscilloscope.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--dark" style="padding: 12px;">
+        <img src="papillon_oscillo.png" alt="Capture oscilloscope Tektronix de la réponse en boucle fermée du papillon motorisé">
+      </div>
+    </div>
+
+    <!-- CARTE 3 : IDENTIFICATION FORT SIGNAL -->
+    <div class="split-card reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">3. Identification de Systèmes en Fort Signal</span>
+          <span data-lang="en">3. Large-Signal System Identification</span>
+        </h2>
+        <p>
+          <span data-lang="fr">À partir de la réponse indicielle bruitée d'un procédé inconnu, nous avons programmé et comparé sous MATLAB cinq méthodes d'identification : tangente au point d'inflexion, réponse échantillonnée, Strejc, Broida et méthode des aires (Simulink).</span>
+          <span data-lang="en">Starting from noisy step-response data of an unknown plant, we implemented and benchmarked five identification methods in MATLAB/Simulink: inflection tangent, sampled recurrence, Strejc, Broida, and integral-area method.</span>
+        </p>
+        <p>
+          <span data-lang="fr">L'évaluation par critère d'erreur quadratique intégrale (ISE) a identifié un système du 2e ordre fortement amorti avec retard pur (modèle de Strejc <em>n = 2</em> le plus précis), tout en montrant que la méthode des aires est la plus robuste face au bruit de mesure.</span>
+          <span data-lang="en">Integral Square Error (ISE) evaluation identified an overdamped 2nd-order plant with pure time delay (Strejc <em>n = 2</em> achieved the lowest error), while demonstrating the strong noise robustness of the integral-area method.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="identification_modeles.png" alt="Superposition MATLAB de la mesure bruitée et des cinq modèles identifiés">
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer page-container" style="padding-top:20px;">
+    <span>© 2026 Clément Magenties</span>
+    <span>ENSEEIHT · 3EA · Automatique</span>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>

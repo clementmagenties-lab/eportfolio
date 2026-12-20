@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>PPP — Clément Magenties</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>PPP — Projet Personnel &amp; Professionnel — Clément Magenties</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+  <!-- FOND VIDÉO GLOBAL -->
   <div class="site-bg">
     <video autoplay loop muted playsinline preload="auto" class="bg-video">
       <source src="../assets/mavideo.mp4" type="video/mp4">
@@ -20,10 +21,11 @@
       <span class="brand__dot"></span>
       <span>Clément Magenties</span>
     </a>
-    <nav class="nav" aria-label="Navigation principale">
+    <nav class="nav" aria-label="Navigation">
       <a href="../index.html#projects"><span data-lang="fr">Projets</span><span data-lang="en">Projects</span></a>
       <a href="../mobilite/index.html"><span data-lang="fr">Mobilité</span><span data-lang="en">Mobility</span></a>
       <a href="../engagement/index.html"><span data-lang="fr">Engagement civique</span><span data-lang="en">Civic Engagement</span></a>
+      <a href="../ppp/index.html" style="color:var(--accent);"><span data-lang="fr">PPP</span><span data-lang="en">PPP</span></a>
       <a href="../index.html#cv"><span data-lang="fr">CV</span><span data-lang="en">Resume</span></a>
       <a href="../index.html#contact"><span data-lang="fr">Contact</span><span data-lang="en">Contact</span></a>
     </nav>
@@ -36,24 +38,116 @@
   </header>
 
   <main class="page-container">
-    <div class="page-hero reveal" style="padding: 80px 0 120px;">
-      <div class="wip-banner" style="margin-bottom: 24px;">
-        <span class="wip-dot"></span>
-        <span data-lang="fr">Page temporairement suspendue</span>
-        <span data-lang="en">Page temporarily unavailable</span>
-      </div>
+    <!-- EN-TÊTE SOBRE -->
+    <div class="page-hero reveal">
+      <p class="eyebrow">
+        <span data-lang="fr">ORIENTATION PROFESSIONNELLE · ENSEEIHT</span>
+        <span data-lang="en">CAREER ROADMAP · ENSEEIHT</span>
+      </p>
       <h1>
-        <span data-lang="fr">Section en cours de mise à jour</span>
-        <span data-lang="en">Section currently under update</span>
+        <span data-lang="fr">PPP : Projet Personnel &amp; Professionnel</span>
+        <span data-lang="en">PPP: Career &amp; Professional Project</span>
       </h1>
       <p class="hero__lead">
-        <span data-lang="fr">Cette page est temporairement mise en pause pendant sa mise à jour. Vous pouvez consulter mes projets et mon CV depuis l'accueil.</span>
-        <span data-lang="en">This page is temporarily paused while being updated. You can explore my projects and resume from the home page.</span>
+        <span data-lang="fr">Concevoir et maîtriser les chaînes de traction, la conversion d'énergie MLI, les réseaux électriques et l'énergie embarquée — du ferroviaire et de la mobilité électrique/hydrogène jusqu'aux ESC de drones.</span>
+        <span data-lang="en">Designing and mastering electric traction chains, PWM power conversion, electrical grids, and embedded energy — from rail and EV/hydrogen mobility to drone ESCs.</span>
       </p>
-      <div style="margin-top: 32px;">
-        <a class="button button--primary" href="../index.html">
-          <span data-lang="fr">← Retour à l'accueil</span>
-          <span data-lang="en">← Back to home</span>
+    </div>
+
+    <!-- 01 : OBJECTIF PROFESSIONNEL -->
+    <div class="split-card reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">Énergie Embarquée, MLI, Réseaux &amp; Chaînes de Traction</span>
+          <span data-lang="en">Embedded Energy, PWM, Grids &amp; Electric Traction</span>
+        </h2>
+        <p>
+          <span data-lang="fr">À l'ENSEEIHT en filière 3EA, je choisis au semestre 8 le parcours <strong>SEF (Systèmes Électriques du Futur)</strong> afin de me spécialiser dans l'<strong>électronique de puissance (convertisseurs statiques &amp; commande MLI)</strong>, les <strong>réseaux électriques</strong> et l'<strong>énergie embarquée</strong>.</span>
+          <span data-lang="en">At ENSEEIHT (3EA), I am joining the <strong>SEF track (Future Electrical Systems)</strong> in Semester 8 to specialize in <strong>power electronics (static converters &amp; PWM control)</strong>, <strong>electrical grids</strong>, and <strong>embedded energy</strong>.</span>
+        </p>
+        <p>
+          <span data-lang="fr">Mon objectif est d'intervenir sur des <strong>chaînes de traction et chaînes d'énergie</strong> exigeantes (transport ferroviaire, véhicules et poids lourds électriques ou hydrogène), tout en restant curieux des applications embarquées rapides comme la commande MLI dans les contrôleurs moteurs (ESC) de drones.</span>
+          <span data-lang="en">My goal is to work on demanding <strong>electric traction and power chains</strong> (rail transport, electric and hydrogen cars or heavy vehicles), while remaining open to high-speed embedded power applications such as PWM control in drone ESCs.</span>
+        </p>
+      </div>
+      <div class="split-card__media split-card__media--plot">
+        <img src="../mli/mli_waveforms.png" alt="Formes d'ondes PLECS d'un onduleur de tension MLI 3 niveaux">
+      </div>
+    </div>
+
+    <!-- 02 : FEUILLE DE ROUTE -->
+    <div class="split-card split-card--reverse reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">Feuille de Route &amp; Stratégie de Stage</span>
+          <span data-lang="en">Roadmap &amp; Internship Strategy</span>
+        </h2>
+        <ul class="tech-list" style="margin-bottom: 0;">
+          <li>
+            <span data-lang="fr"><strong>Été 2027 (Stage 2A à l'étranger — ouvert partout dans le monde) :</strong> stage assistant-ingénieur de 12 semaines dans les <em>chaînes de traction</em>, la <em>conversion MLI</em>, les <em>véhicules / camions électriques ou hydrogène</em>, ou les <em>drones et ESC</em>.</span>
+            <span data-lang="en"><strong>Summer 2027 (Year 2 Internship Abroad — open worldwide):</strong> 12-week assistant engineering internship in <em>electric traction</em>, <em>PWM power conversion</em>, <em>EV / hydrogen cars or trucks</em>, or <em>drones &amp; ESCs</em>.</span>
+          </li>
+          <li>
+            <span data-lang="fr"><strong>2027–2028 (3e année SEF &amp; PFE) :</strong> approfondissement des chaînes de traction et d'énergie à l'ENSEEIHT, puis Projet de Fin d'Études au sein d'un groupe industriel majeur du secteur.</span>
+            <span data-lang="en"><strong>2027–2028 (Year 3 SEF &amp; Graduation Project):</strong> specializing in electric traction and energy chains at ENSEEIHT, followed by a graduation project with a leading industrial company.</span>
+          </li>
+          <li>
+            <span data-lang="fr"><strong>À moyen terme :</strong> ingénieur en chaînes de traction et chaînes d'énergie, avec une projection rapide vers la <em>mobilité interne à l'international</em>.</span>
+            <span data-lang="en"><strong>Medium term:</strong> electrical traction and power chain engineer, aiming for rapid <em>internal international mobility</em>.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="split-card__media">
+        <img src="../drone/drone_fleet.jpg" alt="Systèmes embarqués et drones FPV">
+      </div>
+    </div>
+
+    <!-- 03 : ELEVATOR PITCH -->
+    <div class="split-card reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">Elevator Pitch</span>
+          <span data-lang="en">Elevator Pitch</span>
+        </h2>
+        <p>
+          <span data-lang="fr">Nouvelle vidéo de présentation en anglais en cours de préparation. Cette section sera mise à jour prochainement.</span>
+          <span data-lang="en">Updated English video presentation currently in preparation. This section will be updated soon.</span>
+        </p>
+        <div style="font-size: 14px; color: var(--muted); line-height: 1.6; margin-top: 12px;">
+          <strong><span data-lang="fr">Langues :</span><span data-lang="en">Languages:</span></strong>
+          <span data-lang="fr">Français (maternelle) · Anglais (B2/C1) · Allemand (A2/B1 certifié DSD).</span>
+          <span data-lang="en">French (Native) · English (B2/C1) · German (A2/B1 — DSD).</span>
+        </div>
+      </div>
+      <div class="split-card__media">
+        <div class="media-placeholder">
+          <strong><span data-lang="fr">En cours de remplissage</span><span data-lang="en">Under construction</span></strong>
+          <span><span data-lang="fr">Elevator Pitch actualisé en cours de tournage et de montage.</span><span data-lang="en">Updated Elevator Pitch video currently in production.</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 : CV & CONTACT -->
+    <div class="split-card split-card--reverse reveal">
+      <div class="split-card__content">
+        <h2>
+          <span data-lang="fr">Curriculum Vitae</span>
+          <span data-lang="en">Resume</span>
+        </h2>
+        <p>
+          <span data-lang="fr">Retrouvez mon CV au format PDF ainsi que mon profil LinkedIn pour échanger sur une opportunité de stage :</span>
+          <span data-lang="en">Download my PDF resume and visit my LinkedIn profile to connect regarding internship opportunities:</span>
+        </p>
+        <div class="cv-actions" style="margin-top: 16px;">
+          <a class="button button--primary" href="../cv/cv_fr.pdf" download="CV_Clement_Magenties_FR.pdf" data-lang="fr">Télécharger le CV (FR) ↓</a>
+          <a class="button button--primary" href="../cv/cv_en.pdf" download="CV_Clement_Magenties_EN.pdf" data-lang="en">Download Resume (EN) ↓</a>
+          <a class="button button--secondary" href="https://www.linkedin.com/in/magenties-clement/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="split-card__media">
+        <a class="cv-preview" href="../cv/cv_fr.pdf" target="_blank" rel="noopener" style="max-height: 280px; width: 200px; margin: 0 auto;">
+          <img class="cv-img" data-lang="fr" src="../cv/cv_preview_fr.png" alt="Aperçu du CV de Clément Magenties">
+          <img class="cv-img" data-lang="en" src="../cv/cv_preview_en.png" alt="Resume preview of Clément Magenties">
         </a>
       </div>
     </div>
@@ -61,7 +155,7 @@
 
   <footer class="footer page-container" style="padding-top:20px;">
     <span>© 2026 Clément Magenties</span>
-    <span>ENSEEIHT · 3EA</span>
+    <span>ENSEEIHT · 3EA · PPP</span>
   </footer>
 
   <script src="../assets/main.js"></script>
