@@ -170,6 +170,23 @@ main {
    GRILLE PROJETS
    ========================================= */
 .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.projects-grid--5 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 22px;
+}
+.projects-grid--5 .project-card:nth-child(-n+3) {
+  grid-column: span 2;
+}
+.projects-grid--5 .project-card:nth-child(n+4) {
+  grid-column: span 3;
+}
+.projects-grid--5 .project-card__media { height: 210px; }
+.projects-grid--5 .project-card__body { padding: 24px; }
+.projects-grid--5 .project-card h3 { margin: 12px 0 6px; font-size: 21px; }
+.projects-grid--5 .project-card__subtitle { margin: 0 0 12px; font-size: 12.5px; }
+.projects-grid--5 .project-card__body p { font-size: 13.5px; line-height: 1.58; }
+.projects-grid--5 .text-link { margin-top: 18px; font-size: 13.5px; }
 .projects-grid--4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -184,9 +201,17 @@ main {
   .projects-grid--4 {
     grid-template-columns: repeat(2, 1fr);
   }
+  .projects-grid--5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .projects-grid--5 .project-card:nth-child(-n+3),
+  .projects-grid--5 .project-card:nth-child(n+4) {
+    grid-column: span 1;
+  }
 }
 @media (max-width: 768px) {
   .projects-grid--4,
+  .projects-grid--5,
   .projects-grid--3 {
     grid-template-columns: 1fr;
   }

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#111a30"/>
+      <stop offset="100%" stop-color="#090e1a"/>
+    </linearGradient>
+    <linearGradient id="glowBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="pwmFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.03"/>
+    </linearGradient>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fond -->
+  <rect width="800" height="480" fill="url(#bg)"/>
+
+  <!-- Grille oscilloscope subtile -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <line x1="60" y1="90" x2="740" y2="90"/>
+    <line x1="60" y1="150" x2="740" y2="150"/>
+    <line x1="60" y1="210" x2="740" y2="210"/>
+    <line x1="60" y1="295" x2="740" y2="295"/>
+    <line x1="60" y1="355" x2="740" y2="355"/>
+    <line x1="60" y1="415" x2="740" y2="415"/>
+    <line x1="145" y1="75" x2="145" y2="430"/>
+    <line x1="230" y1="75" x2="230" y2="430"/>
+    <line x1="315" y1="75" x2="315" y2="430"/>
+    <line x1="400" y1="75" x2="400" y2="430"/>
+    <line x1="485" y1="75" x2="485" y2="430"/>
+    <line x1="570" y1="75" x2="570" y2="430"/>
+    <line x1="655" y1="75" x2="655" y2="430"/>
+  </g>
+
+  <!-- Axes horizontaux 0V -->
+  <line x1="60" y1="150" x2="740" y2="150" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="60" y1="355" x2="740" y2="355" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="1.2"/>
+
+  <!-- En-tête technique -->
+  <text x="60" y="48" fill="#93c5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">COMMANDE MLI SINUS-TRIANGLE · BANC 3 kW / 250 V DC</text>
+  <rect x="615" y="28" width="125" height="28" rx="14" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="677" y="46" fill="#e0f2fe" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">PLECS · IGBT</text>
+
+  <!-- Porteuse triangulaire (haut) -->
+  <polyline fill="none" stroke="#94a3b8" stroke-opacity="0.48" stroke-width="1.5"
+    points="60,150 77,94 111,206 145,94 179,206 213,94 247,206 281,94 315,206 349,94 383,206 417,94 451,206 485,94 519,206 553,94 587,206 621,94 655,206 689,94 723,206 740,150"/>
+
+  <!-- Modulante sinusoïdale vref (haut) -->
+  <path d="M 60,150 C 145,76 230,76 315,150 C 400,224 485,224 570,150 C 655,76 700,90 740,150"
+        fill="none" stroke="#fbbf24" stroke-width="3" filter="url(#softGlow)"/>
+
+  <!-- Légende graphe 1 -->
+  <text x="64" y="84" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">v_ref (50 Hz, m_a = 0.85)</text>
+  <text x="275" y="84" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">v_tri (f_sw)</text>
+
+  <!-- Impulsions MLI 3 niveaux unipolaire (bas) -->
+  <path d="M 60,355
+           L 78,355 L 78,300 L 106,300 L 106,355
+           L 132,355 L 132,300 L 182,300 L 182,355
+           L 200,355 L 200,300 L 258,300 L 258,355
+           L 278,355 L 278,300 L 304,300 L 304,355
+           L 335,355 L 335,410 L 364,410 L 364,355
+           L 388,355 L 388,410 L 444,410 L 444,355
+           L 462,355 L 462,410 L 516,410 L 516,355
+           L 536,355 L 536,410 L 558,410 L 558,355
+           L 592,355 L 592,300 L 626,300 L 626,355
+           L 648,355 L 648,300 L 702,300 L 702,355
+           L 720,355 L 720,300 L 736,300 L 736,355 L 740,355"
+        fill="url(#pwmFill)" stroke="url(#glowBlue)" stroke-width="2.6" stroke-linejoin="miter" filter="url(#softGlow)"/>
+
+  <!-- Courbe filtrée LC (sinus en sortie du filtre) -->
+  <path d="M 60,355 C 145,298 230,298 315,355 C 400,412 485,412 570,355 C 655,298 700,308 740,355"
+        fill="none" stroke="#34d399" stroke-width="2.4" stroke-dasharray="6 4"/>
+
+  <!-- Étiquettes niveaux de tension -->
+  <text x="64" y="286" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">v_out MLI (+E, 0, -E)</text>
+  <text x="240" y="286" fill="#34d399" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700">Fondamental filtré LC (L=6 mH, C=70 µF)</text>
+  <text x="48" y="304" fill="#cbd5e1" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">+E</text>
+  <text x="48" y="359" fill="#cbd5e1" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">0</text>
+  <text x="48" y="414" fill="#cbd5e1" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">-E</text>
+
+  <!-- Pied de schéma -->
+  <text x="60" y="458" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Onduleurs monophasés · Hacheur dévolteur · Pertes conduction &amp; commutation</text>
+</svg>

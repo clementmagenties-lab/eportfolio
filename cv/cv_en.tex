@@ -5,7 +5,7 @@
 \usepackage[english]{babel}
 \usepackage{lmodern}
 \usepackage{amssymb}
-\usepackage[top=0.7cm, bottom=0.7cm, left=1.1cm, right=1.1cm]{geometry}
+\usepackage[top=0.65cm, bottom=0.65cm, left=1.05cm, right=1.05cm]{geometry}
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -14,7 +14,7 @@
 
 % --- Typography ---
 \pagestyle{empty}
-\linespread{1.05}
+\linespread{1.02}
 
 \hypersetup{
     colorlinks=true,
@@ -22,7 +22,7 @@
     urlcolor=black,
     pdfauthor={Clément Magenties},
     pdftitle={CV Clément Magenties},
-    pdfkeywords={ENSEEIHT, Drones, Control Theory, Embedded Systems, FPGA, C, Python}
+    pdfkeywords={ENSEEIHT, SEF, Power Electronics, PWM, PLECS, Embedded Energy, Power Grids, Control Theory, FPGA, C, C++, Python}
 }
 
 % --- Section format with horizontal rule ---
@@ -32,13 +32,13 @@
   {0em}
   {\MakeUppercase}[\vspace{-2.5pt}\rule{\textwidth}{0.4pt}\vspace{-2pt}]
 
-\titlespacing*{\section}{0pt}{5pt}{2.5pt}
+\titlespacing*{\section}{0pt}{4pt}{2pt}
 
 % --- Standard bullet dots ---
 \setlist[itemize]{
     leftmargin=1.2em,
-    itemsep=0.9pt,
-    topsep=0.9pt,
+    itemsep=0.6pt,
+    topsep=0.6pt,
     parsep=0pt,
     partopsep=0pt,
     label={\textbullet}
@@ -50,68 +50,70 @@
 % HEADER WITH PHOTO ON LEFT
 % ==========================================
 \noindent
-\begin{minipage}[c]{0.13\textwidth}
+\begin{minipage}[c]{0.125\textwidth}
     \begin{tikzpicture}
-        \clip [rounded corners=1.5pt] (0,0) rectangle (2.10cm, 2.60cm);
-        \node[anchor=center] at (1.05cm, 1.30cm) {\includegraphics[width=2.30cm]{photo.jpg}};
-        \draw[gray!50, line width=0.4pt, rounded corners=1.5pt] (0,0) rectangle (2.10cm, 2.60cm);
+        \clip [rounded corners=1.5pt] (0,0) rectangle (2.00cm, 2.50cm);
+        \node[anchor=center] at (1.00cm, 1.25cm) {\includegraphics[width=2.20cm]{photo.jpg}};
+        \draw[gray!50, line width=0.4pt, rounded corners=1.5pt] (0,0) rectangle (2.00cm, 2.50cm);
     \end{tikzpicture}
 \end{minipage}%
 \hfill
-\begin{minipage}[c]{0.85\textwidth}
+\begin{minipage}[c]{0.855\textwidth}
     {\textbf{\Huge Clément Magenties}} \\[3pt]
     {\small +33 6 37 79 20 12 \enspace$|$\enspace \href{mailto:clement.magenties@etu.toulouse-inp.fr}{clement.magenties@etu.toulouse-inp.fr} \enspace$|$\enspace \href{https://linkedin.com/in/magenties-clement}{LinkedIn} \enspace$|$\enspace \href{https://clementmagenties-lab.github.io/eportfolio/}{e-Portfolio}} \\[4pt]
-    {\large\textbf{Assistant Engineering Internship: Embedded Systems, Electronics \& Control}} \\[2pt]
-    {\textit{12-Week Summer Internship (June -- August 2027)}}
+    {\large\textbf{Engineering Internship: Power Electronics, Energy \& Control}} \\[2pt]
+    {\textit{12-Week Summer Internship (June -- August 2027) $\cdot$ Open Worldwide}}
 \end{minipage}
 
-\vspace{3pt}
+\vspace{2.5pt}
 
 % ==========================================
 % EDUCATION
 % ==========================================
 \section{Education}
 
-\noindent\textbf{ENSEEIHT -- Graduate School of Engineering} \hfill Sept. 2025 -- Present \\
+\noindent\textbf{ENSEEIHT -- Graduate School of Engineering (Toulouse INP)} \hfill Sept. 2025 -- Present \\
 \textit{M.Sc. in Electrical Engineering, Electronics and Automation} \hfill \textit{Toulouse, France}
 \begin{itemize}
     \item Year 1: Core curriculum (GPA 3.66/4.00)
-    \item Year 2 (ongoing): Energy Option -- Specialization in Automatic \& Real-Time Systems
+    \item Year 2 (ongoing): \textbf{Energy Option -- SEF Track (Future Electrical Systems)}: static power converters \& PWM, power grids, embedded energy, electric traction chains, and control systems.
 \end{itemize}
 
-\vspace{2pt}
+\vspace{1.5pt}
 \noindent\textbf{CPGE -- Lycée Pierre de Fermat} \hfill 2023 -- 2025 \\
 \textit{Intensive Prep Classes (PCSI/PC: Physics \& Chemistry) $\cdot$ National Chemistry Olympiad (2023)} \hfill \textit{Toulouse, France}
 
 % ==========================================
-% PROJECTS (Drone last)
+% ENGINEERING PROJECTS
 % ==========================================
 \section{Engineering Projects}
 
-\noindent\textbf{Autonomous Mobile Robot ``BoB''} $|$ \textit{Intel FPGA Cyclone V, C, NIOS II, Quartus} \hfill Jan. 2026 -- March 2026
+\noindent\textbf{Static Power Converters: PWM Inverters \& Buck Converter} $|$ \textit{PLECS, IGBT, 3\,kW Bench} \hfill Sept. -- Dec. 2026
 \begin{itemize}
-    \item Configured a NIOS II processor (50\,MHz) on Cyclone V FPGA and generated motor control signals.
-    \item Designed a Finite State Machine in Quartus for hardware sensor edge detection.
-    \item Managed aperiodic interrupts associated with joystick commands, optical line tracking, and ultrasonic sensors.
-    \item Developed interrupt service routines in C using Eclipse and implemented automatic safety braking upon obstacle detection ($<$ 20\,cm).
+    \item Synthesized sine-triangle PWM control (half-bridge, bipolar/unipolar H-bridge) and sized LC filters (6\,mH, 70\,\textmu F).
+    \item Built electrothermal simulations in PLECS (IGBT 2MBI100VA / FWD XML models) and ran 3\,kW / 250\,V DC bench tests.
+    \item Conducted efficiency balance with uncertainty propagation, thermocouple validation ($R_{\mathrm{th}} = 0.12$\,K/W), and conduction/switching loss separation.
 \end{itemize}
 
-\vspace{3pt}
-\noindent\textbf{PPG Heart Rate Sensor} $|$ \textit{Analog Design, Signal Processing} \hfill Jan. 2026 -- May 2026
+\vspace{2pt}
+\noindent\textbf{Autonomous Mobile Robot ``BoB''} $|$ \textit{Intel FPGA Cyclone V, C, NIOS II, Quartus} \hfill Jan. -- March 2026
 \begin{itemize}
-    \item Dimensioned and designed an analog photodiode amplification chain on PSpice and validated real performance using an oscilloscope.
-    \item Designed a custom PCB incorporating an active Sallen-Key filter to eliminate high-frequency noise.
-    \item Digitization via ADC and sampling configuration to ensure photodiode signal fidelity.
-    \item Implemented signal processing algorithms to measure heart rate in real time and detect arrhythmias.
+    \item Configured a NIOS II processor (50\,MHz) on FPGA, designed a Finite State Machine in Quartus, and drove motors.
+    \item Developed C interrupt service routines in Eclipse for sensor events and automatic safety braking ($<$ 20\,cm).
 \end{itemize}
 
-\vspace{3pt}
-\noindent\textbf{5-Inch FPV Quadcopter} $|$ \textit{Embedded Systems, Filtering, PID Control, 3D Printing} \hfill 2025 -- Present
+\vspace{2pt}
+\noindent\textbf{PPG Heart Rate Sensor} $|$ \textit{Analog Design, Signal Processing} \hfill Jan. -- May 2026
 \begin{itemize}
-    \item Complete quadcopter assembly (carbon frame, brushless motors, STM32 FC, LiPo) and custom 3D-printed parts (Fusion 360, TPU/PLA).
-    \item Analyzed 2\,kHz Blackbox flight logs in Python to identify structural vibrations and adapt dynamic response.
-    \item Tuned noise filters and closed-loop PID controllers in Betaflight to stabilize flight trajectory.
-    \item Certified Remote Pilot (EASA A1/A3): cinematic manual flight framing and post-production in DaVinci Resolve.
+    \item Designed an analog photodiode chain in PSpice, built a custom PCB (active Sallen-Key filter), and validated on oscilloscope.
+    \item Configured ADC sampling and implemented real-time signal processing algorithms for heart rate and arrhythmia detection.
+\end{itemize}
+
+\vspace{2pt}
+\noindent\textbf{5-Inch FPV Quadcopter} $|$ \textit{STM32, Filtering, PID, Fusion 360, 3D Printing} \hfill 2025 -- Present
+\begin{itemize}
+    \item Full build (carbon frame, brushless, STM32 FC, LiPo), soldering, and custom 3D-printed parts (Fusion 360, TPU/PLA).
+    \item Analyzed 2\,kHz Blackbox flight logs in Python and tuned noise filters and PID controllers in Betaflight.
 \end{itemize}
 
 % ==========================================
@@ -123,19 +125,18 @@
 \textit{International Solidarity \& Audiovisual Co-Creation} \hfill \textit{Chapali, Nepal \& Toulouse} \\
 Led a team of 4 engineering students and managed a 9,300\,\texteuro{} budget (FONJEP, N7DEV, Alumni grants) for a 38-day mission at the Victor Hugo Manjushree Vidyapith school (VHMaVi), north of Kathmandu: ran SDG cinema workshops, co-funded the library, and renovated the gym.
 
-\vspace{2.5pt}
+\vspace{1.5pt}
 \noindent\textbf{Vice-President -- Human7 \& Active Member -- TVN7} \hfill Sept. 2025 -- Present \\
 \textit{ENSEEIHT Student Associations (Charity \& Video Production)} \hfill \textit{Toulouse, France} \\
 Coordinated student charity initiatives (charity run, EFS blood drives, local outreach). Operated multi-camera live broadcasts and video post-production for campus events with TVN7.
 
 % ==========================================
-% TECHNICAL SKILLS (Drone last)
+% TECHNICAL SKILLS
 % ==========================================
 \section{Technical Skills}
-\noindent\hspace*{0.8em}\textbf{Electronics \& Automation:} Intel Cyclone V FPGA, STM32, PSpice, PID controllers, PWM inverters, electrical machines \\
-\hspace*{0.8em}\textbf{Languages:} C, Python, C++, MATLAB, VHDL (basics) \\
-\hspace*{0.8em}\textbf{CAD \& Tools:} Fusion 360, 3D Printing (TPU/PLA), Quartus Prime, Eclipse, Git, Betaflight, DaVinci Resolve, \LaTeX \\
-\hspace*{0.8em}\textbf{Drones \& Systems:} Certified Remote Pilot (EASA A1/A3), 2\,kHz Blackbox log analysis, custom FPV builds \\
+\noindent\hspace*{0.8em}\textbf{Power Electronics \& Energy:} PLECS, MATLAB / Simulink, PSpice, PWM inverters, power grids \& machines \\
+\hspace*{0.8em}\textbf{Programming \& Embedded:} C, C++ (OOP), Python (NumPy, Matplotlib), VHDL, Cyclone V FPGA, STM32 \\
+\hspace*{0.8em}\textbf{Control \& Hardware:} PID control, power-bench metrology, soldering, Fusion 360, 3D printing (TPU/PLA) \\
 \hspace*{0.8em}\textbf{Languages:} French (Native), English (Fluent -- B2/C1), German (A2/B1 level -- DSD)
 
 % ==========================================
@@ -144,6 +145,6 @@ Coordinated student charity initiatives (charity run, EFS blood drives, local ou
 \section{Interests}
 \noindent\hspace*{0.8em}\textbf{Handball:} Regional competitive level (10 years in club). \\
 \hspace*{0.8em}\textbf{Road Cycling:} Regular training and endurance rides across Pyrenean mountain passes. \\
-\hspace*{0.8em}\textbf{Video Production:} Aerial cinematography, framing, and documentary editing (DaVinci Resolve).
+\hspace*{0.8em}\textbf{Video Production:} Aerial cinematography (Certified EASA A1/A3 Remote Pilot) and editing (DaVinci Resolve).
 
 \end{document}

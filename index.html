@@ -50,8 +50,8 @@
         <h1 class="hero__name">Clément Magenties</h1>
         
         <p class="hero__skills" style="margin-bottom: 32px;">
-          <span data-lang="fr">Automatique · Systèmes Embarqués · Énergie & Onduleurs MLI · Robotique & Drones</span>
-          <span data-lang="en">Control Theory · Embedded Systems · Power Electronics (PWM) · Robotics & Drones</span>
+          <span data-lang="fr">Électronique de Puissance &amp; MLI · Énergie Embarquée · Réseaux Électriques · Automatique</span>
+          <span data-lang="en">Power Electronics &amp; PWM · Embedded Energy · Electrical Grids · Control Systems</span>
         </p>
 
         <div class="hero__actions">
@@ -72,24 +72,24 @@
         <h2><span data-lang="fr">Ce que je construis</span><span data-lang="en">What I build</span></h2>
       </div>
 
-      <div class="projects-grid projects-grid--4">
-        <!-- 01 : FPV Drone -->
+      <div class="projects-grid projects-grid--5">
+        <!-- 01 : Convertisseurs Statiques & MLI -->
         <article class="project-card glass-panel reveal">
-          <a class="project-card__media" href="drone/index.html" aria-label="Projet Drone FPV">
-            <img src="drone/drone_fleet.jpg" alt="Flotte de drones et quadricoptère FPV 5 pouces">
+          <a class="project-card__media" href="mli/index.html" aria-label="Projet Convertisseurs Statiques et MLI">
+            <img src="mli/mli_cover.svg" alt="Commande MLI sinus-triangle et banc de puissance 3 kW">
           </a>
           <div class="project-card__body">
-            <div class="project-card__meta"><span>01</span><span>2026 · PERSO</span></div>
-            <h3>FPV Drone</h3>
+            <div class="project-card__meta"><span>01</span><span>ENSEEIHT · S7 ÉNERGIE</span></div>
+            <h3><span data-lang="fr">Convertisseurs &amp; MLI</span><span data-lang="en">Converters &amp; PWM</span></h3>
             <p class="project-card__subtitle">
-              <span data-lang="fr">Contrôle de vol & Optimisation PID</span>
-              <span data-lang="en">Flight Control & PID Optimization</span>
+              <span data-lang="fr">Onduleurs MLI, PLECS &amp; Banc 3 kW</span>
+              <span data-lang="en">PWM Inverters, PLECS &amp; 3 kW Test Bench</span>
             </p>
             <p>
-              <span data-lang="fr">Analyse télémétrique Blackbox à 2 kHz, traitement du signal sous Python et réglage de filtres biquad sur quadricoptère personnalisé.</span>
-              <span data-lang="en">2 kHz Blackbox telemetry analysis, Python signal processing, and biquad filter tuning on a custom quadcopter.</span>
+              <span data-lang="fr">Commande MLI sinus-triangle, filtrage LC, modélisation électrothermique IGBT sous PLECS et caractérisation expérimentale à 3 kW / 250 V DC avec calcul d'incertitudes.</span>
+              <span data-lang="en">Sine-triangle PWM control, LC filter sizing, PLECS electrothermal IGBT modeling, and 3 kW / 250 V DC bench characterization with uncertainty propagation.</span>
             </p>
-            <a class="text-link" href="drone/index.html">
+            <a class="text-link" href="mli/index.html">
               <span data-lang="fr">Explorer le projet →</span>
               <span data-lang="en">Explore project →</span>
             </a>
@@ -105,12 +105,12 @@
             <div class="project-card__meta"><span>02</span><span>ENSEEIHT · 1A/2A</span></div>
             <h3>Robot BoB</h3>
             <p class="project-card__subtitle">
-              <span data-lang="fr">Pilotes C, FPGA & Interruptions</span>
-              <span data-lang="en">Low-Level C Drivers, FPGA & Interrupts</span>
+              <span data-lang="fr">Pilotes C, FPGA &amp; Interruptions</span>
+              <span data-lang="en">Low-Level C Drivers, FPGA &amp; Interrupts</span>
             </p>
             <p>
-              <span data-lang="fr">Conception conjointe matériel/logiciel : décodage d'adresse sous Quartus, pilotes C bas niveau et gestion d'interruptions sur carte DE1-SoC.</span>
-              <span data-lang="en">Hardware/software co-design: address decoding in Quartus, low-level C drivers, and interrupt handling on a DE1-SoC board.</span>
+              <span data-lang="fr">Conception conjointe matériel/logiciel : décodage d'adresse et machine à états sous Quartus, pilotes C bas niveau et gestion d'interruptions sur carte DE1-SoC.</span>
+              <span data-lang="en">Hardware/software co-design: address decoding and FSM in Quartus, low-level C drivers, and interrupt handling on a DE1-SoC board.</span>
             </p>
             <a class="text-link" href="robot/index.html">
               <span data-lang="fr">Explorer le projet →</span>
@@ -119,13 +119,36 @@
           </div>
         </article>
 
-        <!-- 03 : Flywheel -->
+        <!-- 03 : FPV Drone -->
+        <article class="project-card glass-panel reveal">
+          <a class="project-card__media" href="drone/index.html" aria-label="Projet Drone FPV">
+            <img src="drone/drone_fleet.jpg" alt="Flotte de drones et quadricoptère FPV 5 pouces">
+          </a>
+          <div class="project-card__body">
+            <div class="project-card__meta"><span>03</span><span>2026 · PERSO</span></div>
+            <h3>FPV Drone</h3>
+            <p class="project-card__subtitle">
+              <span data-lang="fr">Contrôle de vol, PID &amp; Impression 3D</span>
+              <span data-lang="en">Flight Control, PID &amp; 3D Printing</span>
+            </p>
+            <p>
+              <span data-lang="fr">Assemblage 5", pièces imprimées 3D (Fusion 360, TPU/PLA), analyse télémétrique Blackbox à 2 kHz sous Python et réglage des filtres et correcteurs PID.</span>
+              <span data-lang="en">5" build, custom 3D-printed parts (Fusion 360, TPU/PLA), 2 kHz Blackbox telemetry analysis in Python, and digital filter / PID tuning.</span>
+            </p>
+            <a class="text-link" href="drone/index.html">
+              <span data-lang="fr">Explorer le projet →</span>
+              <span data-lang="en">Explore project →</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 04 : Flywheel -->
         <article class="project-card glass-panel reveal">
           <a class="project-card__media" href="flywheel/index.html" aria-label="Projet Volant d'inertie">
             <img src="flywheel/flywheel_bench.jpg" alt="Banc expérimental de stockage par volant d'inertie">
           </a>
           <div class="project-card__body">
-            <div class="project-card__meta"><span>03</span><span>CPGE · TIPE</span></div>
+            <div class="project-card__meta"><span>04</span><span>CPGE · TIPE</span></div>
             <h3>Flywheel Energy</h3>
             <p class="project-card__subtitle">
               <span data-lang="fr">Stockage inertiel expérimental</span>
@@ -142,17 +165,17 @@
           </div>
         </article>
 
-        <!-- 04 : TEAMNEPAL -->
+        <!-- 05 : TEAMNEPAL -->
         <article class="project-card glass-panel reveal reveal--delay">
           <a class="project-card__media" href="nepal/index.html" aria-label="Projet Solidaire Népal">
             <img src="nepal/nepal_prayer_flags.jpg" alt="Drapeaux de prières tibétains et collines de Chapali au Népal">
           </a>
           <div class="project-card__body">
-            <div class="project-card__meta"><span>04</span><span>TEAMNEPAL · 2026</span></div>
+            <div class="project-card__meta"><span>05</span><span>TEAMNEPAL · 2026</span></div>
             <h3>Nepal</h3>
             <p class="project-card__subtitle">
-              <span data-lang="fr">Solidarité, Cinéma ODD & Numérique</span>
-              <span data-lang="en">Solidarity, SDG Cinema & Digital Media</span>
+              <span data-lang="fr">Solidarité, Cinéma ODD &amp; Numérique</span>
+              <span data-lang="en">Solidarity, SDG Cinema &amp; Digital Media</span>
             </p>
             <p>
               <span data-lang="fr">38 jours à Chapali pour co-créer des courts-métrages fiction avec les élèves et soutenir l'école (budget : 9 300 €, financé par le FONJEP, N7DEV et les Alumnis).</span>
@@ -170,8 +193,8 @@
     <!-- MOBILITÉ & ENGAGEMENT -->
     <section id="academic" class="section">
       <div class="section-heading reveal">
-        <p class="eyebrow">02 · <span data-lang="fr">ORIENTATION & ENGAGEMENT</span><span data-lang="en">PATHWAY & ENGAGEMENT</span></p>
-        <h2><span data-lang="fr">Mobilité & Engagement</span><span data-lang="en">Mobility & Engagement</span></h2>
+        <p class="eyebrow">02 · <span data-lang="fr">ORIENTATION &amp; ENGAGEMENT</span><span data-lang="en">PATHWAY &amp; ENGAGEMENT</span></p>
+        <h2><span data-lang="fr">Mobilité &amp; Engagement</span><span data-lang="en">Mobility &amp; Engagement</span></h2>
       </div>
 
       <div class="projects-grid">
@@ -179,16 +202,16 @@
         <article class="project-card glass-panel reveal">
           <div class="project-card__body">
             <div class="project-card__meta">
-              <span>NÉPAL · STAGE 2A</span>
+              <span>NÉPAL · STAGE 2A INTERNATIONAL</span>
             </div>
             <h3><span data-lang="fr">Mobilité Internationale</span><span data-lang="en">International Mobility</span></h3>
             <p class="project-card__subtitle">
-              <span data-lang="fr">Immersion au Népal & Stage à l'étranger</span>
-              <span data-lang="en">Nepal Immersion & Internship Abroad</span>
+              <span data-lang="fr">Immersion au Népal &amp; Stage à l'étranger (partout dans le monde)</span>
+              <span data-lang="en">Nepal Immersion &amp; Worldwide Internship</span>
             </p>
             <p>
-              <span data-lang="fr">Après 6 semaines sur le terrain au Népal, je prépare mon stage de deuxième année à l'étranger dans la robotique caméra et les drones.</span>
-              <span data-lang="en">Following 6 weeks on the ground in Nepal, I am preparing my year 2 internship abroad in camera robotics and drones.</span>
+              <span data-lang="fr">Après 6 semaines sur le terrain au Népal, je recherche mon stage de 2e année partout dans le monde : chaînes de traction et d'énergie, électronique de puissance (MLI), véhicules électriques/hydrogène ou drones et ESC.</span>
+              <span data-lang="en">Following 6 weeks on the ground in Nepal, I am seeking my Year 2 internship worldwide: electric traction &amp; power chains, PWM power electronics, EV/hydrogen vehicles, or drones and ESCs.</span>
             </p>
             <a class="text-link" href="mobilite/index.html">
               <span data-lang="fr">Voir la mobilité internationale →</span>
@@ -239,12 +262,12 @@
             <p class="eyebrow">2025 → 2028</p>
             <h3>ENSEEIHT</h3>
             <p class="journey-school__title">
-              <span data-lang="fr">Filière 3EA · Option Énergie — Systèmes Automatiques & Temps Réel</span>
-              <span data-lang="en">3EA Major · Energy Option — Automatic & Real-Time Systems</span>
+              <span data-lang="fr">Filière 3EA · Option Énergie — Parcours SEF (Systèmes Électriques du Futur)</span>
+              <span data-lang="en">3EA Major · Energy Option — SEF Track (Future Electrical Systems)</span>
             </p>
             <p>
-              <span data-lang="fr">Formation d'ingénieur à Toulouse (2e année). Je me spécialise actuellement en <strong>Option Énergie</strong> (onduleurs MLI, conversion statique de l'énergie, réseaux et machines électriques) ainsi qu'en <strong>automatique, systèmes temps réel, électronique et embarqué</strong>.</span>
-              <span data-lang="en">Engineering studies in Toulouse (Year 2). Currently specializing in the <strong>Energy Option</strong> (PWM inverters, static power conversion, electrical grids and machines) alongside <strong>control theory, real-time embedded systems, and electronics</strong>.</span>
+              <span data-lang="fr">Formation d'ingénieur à Toulouse (2e année). Je me spécialise en <strong>Option Énergie — parcours SEF</strong> : électronique de puissance (convertisseurs statiques, onduleurs MLI, PLECS), <strong>énergie embarquée, chaînes de traction, réseaux &amp; machines électriques</strong> et automatique.</span>
+              <span data-lang="en">Engineering studies in Toulouse (Year 2). Specializing in the <strong>Energy Option — SEF track</strong>: power electronics (static converters, PWM inverters, PLECS), <strong>embedded energy, electric traction chains, grids &amp; electrical machines</strong>, and control systems.</span>
             </p>
           </div>
         </article>
@@ -253,8 +276,8 @@
           <div class="timeline-item">
             <span class="timeline-year">2025–NOW</span>
             <div>
-              <h3><span data-lang="fr">ENSEEIHT · Filière 3EA (Option Énergie)</span><span data-lang="en">ENSEEIHT · 3EA Major (Energy Option)</span></h3>
-              <p><span data-lang="fr">Onduleurs MLI, conversion statique, réseaux & machines électriques, automatique et systèmes temps réel</span><span data-lang="en">PWM inverters, power conversion, grids & electrical machines, control & real-time systems</span></p>
+              <h3><span data-lang="fr">ENSEEIHT · 3EA Option Énergie (SEF)</span><span data-lang="en">ENSEEIHT · 3EA Energy Option (SEF)</span></h3>
+              <p><span data-lang="fr">Convertisseurs statiques &amp; MLI, énergie embarquée, chaînes de traction, réseaux &amp; machines électriques, automatique</span><span data-lang="en">Static converters &amp; PWM, embedded energy, traction chains, power grids &amp; machines, control systems</span></p>
             </div>
           </div>
           <div class="timeline-item">
@@ -297,8 +320,8 @@
             <span data-lang="en">This mindset led us to build <strong>TEAMNEPAL</strong> from scratch: raising funds, structuring a team, and directing a 38-day mission in Chapali to co-create films with students and support their school. It is the same drive behind my <strong>FPV drone</strong> project: starting from dynamic camera framing needs, building the hardware, analyzing 2 kHz telemetry in Python, and fine-tuning feedback control loops.</span>
           </p>
           <p style="font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0;">
-            <span data-lang="fr">Si j'ai choisi de faire une école d'ingénieurs comme l'ENSEEIHT en 3EA, c'est précisément pour me donner les moyens scientifiques et techniques de réaliser des projets encore plus gros et plus ambitieux : c'est véritablement ça qui me fait vivre.</span>
-            <span data-lang="en">Choosing an engineering school like ENSEEIHT (3EA) is directly tied to this ambition: mastering the scientific and technical tools to take on even bigger, more demanding projects — that is what truly drives me every day.</span>
+            <span data-lang="fr">Si j'ai choisi l'ENSEEIHT en filière 3EA puis le parcours <strong>SEF (Systèmes Électriques du Futur)</strong>, c'est pour maîtriser toute la chaîne d'énergie — de la conversion de puissance MLI aux réseaux et systèmes embarqués — et contribuer demain à des projets d'envergure sur les chaînes de traction et la mobilité décarbonée.</span>
+            <span data-lang="en">Choosing ENSEEIHT (3EA) and the <strong>SEF (Future Electrical Systems)</strong> track reflects this drive: mastering the full energy chain — from PWM power conversion to electrical grids and embedded systems — to contribute to major projects in electric traction and clean mobility.</span>
           </p>
         </div>
       </div>
@@ -311,8 +334,8 @@
           <p class="eyebrow">05 · <span data-lang="fr">CURRICULUM VITAE</span><span data-lang="en">RESUME</span></p>
           <h2><span data-lang="fr">Mon parcours en une page.</span><span data-lang="en">My journey on one page.</span></h2>
           <p>
-            <span data-lang="fr">Retrouvez mon profil technique complet, mes compétences clés (Automatique, Onduleurs MLI, Énergie, Électronique, Python, C, FPGA), mes expériences et mes formations.</span>
-            <span data-lang="en">Explore my full technical resume, core skills (Control Theory, PWM Inverters, Power Electronics, Python, C, FPGA), practical experiences, and academic background.</span>
+            <span data-lang="fr">Retrouvez mon profil technique complet, mes compétences clés (Électronique de puissance &amp; MLI, PLECS, Réseaux électriques, Automatique, Python, C/C++, FPGA), mes expériences et mes formations.</span>
+            <span data-lang="en">Explore my full technical resume, core skills (Power Electronics &amp; PWM, PLECS, Electrical Grids, Control Theory, Python, C/C++, FPGA), practical experiences, and academic background.</span>
           </p>
           <div class="cv-actions">
             <a class="button button--primary" href="cv/cv_fr.pdf" download="CV_Clement_Magenties_FR.pdf" data-lang="fr">Télécharger le CV (FR) ↓</a>
