@@ -253,6 +253,37 @@ main {
 .text-link { display: inline-flex; gap: 8px; margin-top: 24px; color: var(--ink); font-size: 14px; font-weight: 700; transition: color 0.2s; }
 .text-link:hover { color: var(--accent); }
 
+.projects-grid:not(.is-expanded) .project-card--extra {
+  display: none;
+}
+.projects-grid.is-expanded .project-card--extra {
+  animation: projectCardReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes projectCardReveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.projects-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+.projects-toggle {
+  cursor: pointer;
+  padding: 0 28px;
+}
+.projects-toggle[aria-expanded="false"] .projects-toggle__less,
+.projects-toggle[aria-expanded="true"] .projects-toggle__more {
+  display: none;
+}
+.projects-toggle__chevron {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.projects-toggle[aria-expanded="true"] .projects-toggle__chevron {
+  transform: rotate(180deg);
+}
+
 .code-placeholder {
   width: 100%; height: 100%; background: rgba(0,0,0,0.5); color: #fff;
   display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: monospace;

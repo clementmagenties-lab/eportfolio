@@ -167,6 +167,33 @@
   }
 
   // --------------------------------------------------------------------------
+  // 3b. PROJECTS EXPAND / COLLAPSE TOGGLE
+  // --------------------------------------------------------------------------
+  function initProjectsToggle() {
+    const grid = document.getElementById('projects-grid');
+    const toggleBtn = document.getElementById('projects-toggle');
+    if (!grid || !toggleBtn) return;
+
+    toggleBtn.onclick = () => {
+      const expanded = grid.classList.toggle('is-expanded');
+      toggleBtn.setAttribute('aria-expanded', String(expanded));
+      if (expanded) {
+        grid.querySelectorAll('.project-card--extra').forEach(card => {
+          card.classList.add('is-visible');
+        });
+      } else {
+        const section = document.getElementById('projects');
+        if (section) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top < 0) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+    };
+  }
+
+  // --------------------------------------------------------------------------
   // 4. SEAMLESS CLIENT-SIDE NAVIGATION (PJAX)
   //    Keeps the <video> playing without restart or pause when changing pages!
   // --------------------------------------------------------------------------
@@ -272,6 +299,7 @@
       // 7. Re-initialize features on the new DOM
       initLang();
       initReveal(true);
+      initProjectsToggle();
 
     } catch (err) {
       if (currentMain) {
@@ -354,6 +382,7 @@
     initVideo();
     initLang();
     initReveal();
+    initProjectsToggle();
   }
 
   if (document.readyState === 'loading') {
